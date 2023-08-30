@@ -6,6 +6,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 - node version >= 16.14
 - Install Husky (use `npm i -g husky`)
+- Install Commit Lint (use `npm install -g --save-dev @commitlint/{cli,config-conventional}`)
 - Create a `.env.local` file if using variables (check .env.example for more details)
 - Do not remove `.env.example` file as this should be used by BE team to store variables on terraform. Confirm with your team.
 
