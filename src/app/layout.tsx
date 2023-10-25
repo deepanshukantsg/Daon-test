@@ -1,6 +1,5 @@
 import React from 'react';
 import { Inter } from 'next/font/google';
-import Listing from '../testing';
 import './globals.scss';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -14,7 +13,6 @@ function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>{children}</body>
-      <Listing hello="hello" />
     </html>
   );
 }

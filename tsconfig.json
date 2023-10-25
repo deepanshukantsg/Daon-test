@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -23,15 +19,18 @@
       }
     ]
   },
+  //why dont use "include": ["src/**/*"], ? include other config files?
   "include": [
     "next-env.d.ts",
     ".next/types/**/*.ts",
     "**/*.ts",
     "**/*.tsx",
     "**/*.js",
-    "**/*.jsx"
-, "commitlint.config.js", "next.config.js", "postcss.config.js", "tailwind.config.js"  ],
-  "exclude": [
-    "node_modules"
-  ]
+    "**/*.jsx",
+    "commitlint.config.js",
+    "next.config.js",
+    "postcss.config.js",
+    "tailwind.config.js"
+  ],
+  "exclude": ["node_modules"]
 }

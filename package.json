@@ -9,7 +9,8 @@
     "lint": "next lint",
     "prepare": "husky install",
     "pre-commit-lint": "lint-staged",
-    "format": "prettier --write --ignore-path .gitignore \"**/*.+(js|json|css|html|md)\""
+    "format": "prettier . --ignore-path .gitignore \"**/*.+(js|json|css|html|md)\"  --write",
+    "list-files-excessive-lines": "./scripts/list-files-excessive-lines.sh"
   },
   "dependencies": {
     "next": "13.4.4",
@@ -44,6 +45,7 @@
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "lint-staged": "^15.0.2",
-    "typescript": "^5.2.2"
+    "typescript": "^5.2.2",
+    "husky": "^8.0.0"
   }
 }
