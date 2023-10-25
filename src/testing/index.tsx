@@ -6,7 +6,13 @@ function Listing({ hello }) {
   if (meow) {
     return 'cat';
   }
-  return <div>{hello}</div>;
+  return (
+    <div>
+      {hello}
+      <Foo variant="stuff" />
+      {showButton && <Button />}
+    </div>
+  );
 }
 
 export default Listing;
