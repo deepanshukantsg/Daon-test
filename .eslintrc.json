@@ -4,8 +4,7 @@
     "next/core-web-vitals",
     "eslint:recommended",
     "plugin:@typescript-eslint/recommended"
-    /*    "plugin:import/recommended",
-    "plugin:import/typescript" */
+    //"plugin:@bentley/imodeljs-recommended"
   ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
@@ -15,9 +14,6 @@
       "jsx": true
     }
   },
-  /*   "env": {
-    "browser": true
-  }, */
   "overrides": [
     {
       "files": ["*.ts", "*.tsx"],
@@ -103,15 +99,15 @@
     "import/resolver": {
       "typescript": {
         "alwaysTryTypes": true
-      }
+      },
       // "node": true,
-      /*       "alias": {
+      "alias": {
         "map": [
-          ["@", "./src"],
+          ["@/", "./src"],
           ["@/public", "./public"]
         ],
         "extensions": [".js", ".ts", ".tsx", ".json"]
-      } */
+      }
     }
   }
 }

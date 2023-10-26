@@ -9,8 +9,7 @@
     "lint": "next lint",
     "prepare": "husky install",
     "pre-commit-lint": "lint-staged",
-    "format": "prettier . --ignore-path .gitignore \"**/*.+(js|json|css|html|md)\"  --write",
-    "list-files-excessive-lines": "./scripts/list-files-excessive-lines.sh"
+    "format": "prettier . --ignore-path .gitignore \"**/*.+(js|json|css|html|md)\"  --write"
   },
   "dependencies": {
     "next": "13.4.4",
@@ -32,6 +31,7 @@
     "errorMsg": "Please follow the branch naming convention, eg: feature/SG-1 or bugfix/SG-1-description. Check READ.ME file for more details"
   },
   "devDependencies": {
+    "@bentley/eslint-plugin": "^2.19.53",
     "@types/node": "20.8.7",
     "@types/react": "18.2.29",
     "@typescript-eslint/eslint-plugin": "^6.9.0",
