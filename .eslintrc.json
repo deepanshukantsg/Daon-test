@@ -4,6 +4,8 @@
     "next/core-web-vitals",
     "eslint:recommended",
     "plugin:@typescript-eslint/recommended"
+    /*    "plugin:import/recommended",
+    "plugin:import/typescript" */
   ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
@@ -13,9 +15,9 @@
       "jsx": true
     }
   },
-  "env": {
+  /*   "env": {
     "browser": true
-  },
+  }, */
   "overrides": [
     {
       "files": ["*.ts", "*.tsx"],
@@ -24,9 +26,10 @@
       }
     }
   ],
-  "plugins": ["@typescript-eslint"],
+  "plugins": ["@typescript-eslint", "import"],
   // rules were copied from fuze, reorganize folders and components:
   "rules": {
+    "import/no-unresolved": "error",
     "no-param-reassign": 0,
     "no-plusplus": ["error", { "allowForLoopAfterthoughts": true }],
     "import/extensions": 0,
@@ -59,7 +62,7 @@
             "group": "builtin",
             "position": "before"
           },
-          {
+          /*           {
             "pattern": "react-redux",
             "group": "builtin",
             "position": "before"
@@ -83,7 +86,7 @@
             "pattern": "@/hooks/**",
             "group": "internal",
             "position": "before"
-          },
+          }, */
           {
             "pattern": "./*.scss",
             "group": "index",
@@ -92,16 +95,23 @@
         ]
       }
     ]
-  }
-  /*    "settings": {
+  },
+  "settings": {
+    "import/parsers": {
+      "@typescript-eslint/parser": [".ts", ".tsx"]
+    },
     "import/resolver": {
-      "alias": {
+      "typescript": {
+        "alwaysTryTypes": true
+      }
+      // "node": true,
+      /*       "alias": {
         "map": [
           ["@", "./src"],
           ["@/public", "./public"]
         ],
         "extensions": [".js", ".ts", ".tsx", ".json"]
-      }
+      } */
     }
-  } */
+  }
 }
