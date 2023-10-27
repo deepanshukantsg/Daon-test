@@ -4,7 +4,6 @@
     "next/core-web-vitals",
     "eslint:recommended",
     "plugin:@typescript-eslint/recommended"
-    //"plugin:@bentley/imodeljs-recommended"
   ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
@@ -100,7 +99,6 @@
       "typescript": {
         "alwaysTryTypes": true
       },
-      // "node": true,
       "alias": {
         "map": [
           ["@/", "./src"],
