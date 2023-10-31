@@ -1,12 +1,13 @@
 import React from 'react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { getServerSession } from 'next-auth';
-import { Inter } from 'next/font/google';
+// eslint-disable-next-line camelcase
+import { Work_Sans } from 'next/font/google';
 import Navbar from '../components/Navbar';
 import SessionProvider from '../components/SessionProvider';
 import './globals.scss';
 
-const inter = Inter({ subsets: ['latin'] });
+const worksans = Work_Sans({ subsets: ['latin'] });
 
 export const metadata = {
   title: 'SG-Next Boilerplate',
@@ -18,11 +19,13 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
 
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`bg-black text-white ${worksans.className}`}>
         <SessionProvider session={session}>
           <main>
             <Navbar />
-            {children}
+            <div className="flex min-h-screen flex-col items-center p-24">
+              {children}
+            </div>
           </main>
         </SessionProvider>
       </body>

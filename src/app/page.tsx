@@ -6,7 +6,7 @@ import { getServerSession } from 'next-auth';
 const Home = async () => {
   const session = await getServerSession();
   return (
-    <main className="flex min-h-screen flex-col items-center p-24">
+    <main>
       <h4>NextJS Boilerplate</h4>
       {session?.user?.name ? (
         <div>{session.user.name}</div>

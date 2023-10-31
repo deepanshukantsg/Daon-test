@@ -12,8 +12,9 @@ const UserButton = ({
   const [name, setName] = useState('');
 
   return (
-    <div>
+    <div className="flex flex-col items-center">
       <button
+        className="bg-[#1E5ADE] p-2"
         type="button"
         onClick={async () => {
           setName(await getUserAction());

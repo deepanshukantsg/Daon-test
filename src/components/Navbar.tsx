@@ -6,7 +6,7 @@ import AuthButton from './AuthButton';
 
 const Navbar = () => {
   return (
-    <div className="flex justify-between items-center p-4 bg-indigo-500">
+    <div className="flex justify-between items-center p-4 bg-[#4F7757] text-white">
       <Link href="/">Home</Link>
       <Link href="/protected">Protected</Link>
       <Link href="/serverAction">Server Actions</Link>

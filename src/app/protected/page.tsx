@@ -8,7 +8,7 @@ const page = async () => {
     redirect('/api/auth/signin');
   }
   return (
-    <div className="flex min-h-screen flex-col items-center p-24">
+    <div>
       <h4>Protected route example page</h4>
       <p>You will only see it if you are authenticated</p>
     </div>
