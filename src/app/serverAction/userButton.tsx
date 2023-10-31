@@ -1,7 +1,5 @@
 'use client';
 
-/* eslint-disable react/jsx-one-expression-per-line */
-
 import { useState } from 'react';
 
 const UserButton = ({
@@ -22,7 +20,7 @@ const UserButton = ({
       >
         Get user name
       </button>
-      {name && <p> User: {name}</p>}
+      {name && <p>User: {name}</p>}
     </div>
   );
 };
