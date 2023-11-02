@@ -24,6 +24,7 @@
   "plugins": ["@typescript-eslint", "import"],
   // rules were copied from fuze, reorganize folders and components:
   "rules": {
+    "react/jsx-one-expression-per-line": [0], // TODO: review jsx rules.
     "import/no-unresolved": "error",
     "no-param-reassign": 0,
     "no-plusplus": ["error", { "allowForLoopAfterthoughts": true }],
