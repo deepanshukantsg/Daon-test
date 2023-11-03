@@ -10,7 +10,7 @@ const UserButton = ({
   const [name, setName] = useState('');
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center gap-4">
       <button
         className="bg-[#1E5ADE] p-2"
         type="button"

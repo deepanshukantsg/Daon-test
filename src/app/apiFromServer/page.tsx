@@ -10,8 +10,8 @@ const ApiFromServer = async () => {
   });
 
   return (
-    <div>
-      <h4>Example of calling the getUser api on a server component</h4>
+    <div className="flex flex-col items-center gap-4">
+      <h4>Example of calling the getUser api/getUser on a server component</h4>
       <p>{data?.name}</p>
     </div>
   );
