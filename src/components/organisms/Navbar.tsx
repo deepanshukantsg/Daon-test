@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import AuthButton from './molecules/AuthButton';
+import AuthButton from './AuthButton';
 
 const Navbar = () => {
   return (

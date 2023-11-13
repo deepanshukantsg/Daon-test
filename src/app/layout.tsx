@@ -3,7 +3,7 @@ import React from 'react';
 import { getServerSession } from 'next-auth';
 // eslint-disable-next-line camelcase
 import { Work_Sans } from 'next/font/google';
-import Navbar from '../components/Navbar';
+import Navbar from '../components/organisms/Navbar';
 import SessionProvider from '../components/SessionProvider';
 import './globals.scss';
 

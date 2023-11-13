@@ -1,5 +1,6 @@
 import { getServerSession } from 'next-auth';
-import UserButton from './userButton';
+import ServerActionCard from '@/components/organisms/serverActionCard';
+// import UserButton from '../../components/molecules/UserNameButton/userButton';
 
 // this is an example of a page using server action:
 const ServerActionPage = async () => {
@@ -10,7 +11,7 @@ const ServerActionPage = async () => {
     return session?.user?.name || 'Not logged in';
   };
 
-  return <UserButton getUserAction={getUser} />;
+  return <ServerActionCard getUserAction={getUser} />;
 };
 
 export default ServerActionPage;
