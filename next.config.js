@@ -3,6 +3,9 @@ const nextConfig = {
   experimental: {
     serverActions: true,
   },
+  images: {
+    domains: ['cdn2.thecatapi.com', 'avatars.githubusercontent.com'],
+  },
   async headers() { // security headers (this are response headers for all pages)
     return [
       {

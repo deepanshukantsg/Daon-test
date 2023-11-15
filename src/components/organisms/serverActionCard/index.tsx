@@ -11,15 +11,13 @@ const UserButton = ({
   const [name, setName] = useState('');
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <UserNameButton
-        action={async () => {
-          setName(await getUserAction());
-        }}
-        text="Get user name"
-        userName={name}
-      />
-    </div>
+    <UserNameButton
+      action={async () => {
+        setName(await getUserAction());
+      }}
+      text="Get user name"
+      userName={name}
+    />
   );
 };
 

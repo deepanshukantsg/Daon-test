@@ -1,6 +1,5 @@
 import { getServerSession } from 'next-auth';
 import ServerActionCard from '@/components/organisms/serverActionCard';
-// import UserButton from '../../components/molecules/UserNameButton/userButton';
 
 // this is an example of a page using server action:
 const ServerActionPage = async () => {

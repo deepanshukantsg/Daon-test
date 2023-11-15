@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import CardMaker from '@/components/organisms/CardMaker';
 
 const ApiFromClient = () => {
   const [name, setName] = useState('');
@@ -26,8 +27,14 @@ const ApiFromClient = () => {
   return (
     <div className="flex flex-col items-center gap-4">
       <h4>Example for calling the api/getUser on a client component</h4>
-      <p>Name:{name}</p>
-      <p>Image:{avatar}</p>
+      <CardMaker
+        text={`Name: ${name}`}
+        imgSrc={avatar}
+        imgAlt={name}
+        status="inactive"
+        tagColor="blue"
+        tagText="new"
+      />
     </div>
   );
 };

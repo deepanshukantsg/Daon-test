@@ -11,7 +11,7 @@ export const config = {
 export async function GET(request) {
   const session = await getServerSession(authOptions);
   return NextResponse.json({
-    avatar: session?.user?.image ?? 'No photos',
+    avatar: session?.user?.image,
     name: `Hello, from ${request.url} I'm now an Edge Function!`,
   });
 }

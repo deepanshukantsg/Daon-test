@@ -1,6 +1,6 @@
 import React from 'react';
 
-const page = async () => {
+const Protected = async () => {
   /* We will not use this approach, we are protecting this route using middleware.
   const session = await getServerSession();
   if (!session || !session.user) {
@@ -15,4 +15,4 @@ const page = async () => {
   );
 };
 
-export default page;
+export default Protected;
