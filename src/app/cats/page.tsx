@@ -1,5 +1,6 @@
 import React from 'react';
 import CardMaker from '@/components/organisms/CardMaker';
+import PageHeader from '@/components/organisms/PageHeader';
 
 async function getData() {
   const res = await fetch(
@@ -16,6 +17,7 @@ const Cats = async () => {
 
   return (
     <div>
+      <PageHeader pageName="Cats" pageDescription="Cats from the API" />
       {data.map((cat) => {
         return (
           <CardMaker
