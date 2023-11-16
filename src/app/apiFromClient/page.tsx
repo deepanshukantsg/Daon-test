@@ -26,20 +26,20 @@ const ApiFromClient = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <>
       <PageHeader
         pageName="API from Client"
         pageDescription="This is an example for calling the api/getUser on a client component"
       />
       <CardMaker
-        text={`Name: ${name}`}
+        text={name}
         imgSrc={avatar}
         imgAlt={name}
         status="inactive"
         tagColor="blue"
         tagText="new"
       />
-    </div>
+    </>
   );
 };
 

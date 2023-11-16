@@ -8,7 +8,7 @@ import PageHeader from '@/components/organisms/PageHeader';
 const Home = async () => {
   const session = await getServerSession();
   return (
-    <div className="flex flex-col items-center gap-4">
+    <>
       <PageHeader
         pageName="Home"
         pageDescription="This is an example of using session on a React Server Component"
@@ -19,7 +19,7 @@ const Home = async () => {
           imgSrc={session.user.image}
           imgAlt={session.user.name}
           status="active"
-          tagColor="green"
+          tagColor="orange"
           tagText="active"
         />
       ) : (
@@ -30,7 +30,7 @@ const Home = async () => {
           tagText="inactive"
         />
       )}
-    </div>
+    </>
   );
 };
 export default Home;

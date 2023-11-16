@@ -35,18 +35,22 @@ const CardMaker = ({
   tagText,
   userCard,
 }: CardMakerProps) => {
-  return text.length ? (
+  return text ? (
     <Card
       imgSrc={imgSrc}
       imgAlt={imgAlt}
-      text={text}
+      text={userCard ? `Name: ${text}` : text}
       status={status ? 'active' : 'inactive'}
       tagColor={tagColor}
       tagText={tagText}
       avatar={userCard}
+      textColor={userCard ? 'white' : ''}
     />
   ) : (
-    <Card text="No user logged in" status="inactive" />
+    <Card
+      text={userCard ? 'No user logged in' : 'Not available'}
+      status="inactive"
+    />
   );
 };
 

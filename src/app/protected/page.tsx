@@ -9,12 +9,10 @@ const Protected = async () => {
   } */
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <PageHeader
-        pageName="Protected page"
-        pageDescription="You will only see it if you are authenticated"
-      />
-    </div>
+    <PageHeader
+      pageName="Protected page"
+      pageDescription="You will only see it if you are authenticated"
+    />
   );
 };
 

@@ -29,26 +29,27 @@ const defaultProps: CardOptionalProps = {
 };
 
 const Card = ({
-  imgSrc = '',
+  imgSrc,
   imgAlt,
   text,
+  textColor,
   status,
-  tagText = '',
-  tagColor = '',
+  tagText,
+  tagColor,
   avatar,
 }: CardProps) => {
   return (
     <div
       className={`relative flex flex-col p-6 items-center gap-4 rounded-md ${
-        status === 'active' ? 'bg-green-700' : 'bg-red-400'
+        status === 'active' ? 'bg-mustard' : 'bg-orange'
       }`}
     >
       <div className="absolute -top-4 -right-4">
         {tagText && <Tag tagText={tagText} tagColor={tagColor} />}
       </div>
-      <Paragraph text={text} />
       {!!imgSrc && avatar && <Avatar imgSrc={imgSrc} imgAlt={imgAlt} />}
       {!!imgSrc && !avatar && <Img imgSrc={imgSrc} imgAlt={imgAlt} />}
+      <Paragraph text={text} textColor={textColor} />
     </div>
   );
 };

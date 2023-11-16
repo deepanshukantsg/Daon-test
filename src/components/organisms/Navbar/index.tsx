@@ -26,7 +26,7 @@ const Navbar = () => {
     },
   ];
   return (
-    <div className="flex justify-between items-center p-4 bg-[#4F7757]">
+    <div className="flex justify-between items-center p-1 bg-black">
       <NavbarLinks pages={pages} />
       <AuthButton />
     </div>

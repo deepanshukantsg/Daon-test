@@ -7,10 +7,19 @@ module.exports = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+      colors: {
+        black: '#101210',
+        gray: '#F7F7F7',
+        red: '#EE3131',
+        blue: '#1E5ADE',
+        green: '#4F7757',
+        mustard: '#EFB002',
+        orange: '#FF7664',
+      },
+      fontSize: {
+        base: '11px',
+        h1: '50px',
+        h2: '18px',
       },
     },
   },

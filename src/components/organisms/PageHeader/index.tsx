@@ -1,6 +1,5 @@
 import React from 'react';
-import Paragraph from '@/components/atoms/texts/Paragraph';
-import Title from '@/components/atoms/texts/Title';
+import PageInfo from '@/components/molecules/PageInfo';
 
 interface PageHeaderRequiredProps {
   pageName: string;
@@ -25,11 +24,11 @@ const PageHeader = ({
   extraText,
 }: PageHeaderProps) => {
   return (
-    <>
-      <Title text={pageName} />
-      <Paragraph text={pageDescription} />
-      {extraText && <Paragraph text={extraText} />}
-    </>
+    <PageInfo
+      pageName={pageName}
+      pageDescription={pageDescription}
+      extraText={extraText ?? ''}
+    />
   );
 };
 

@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Title = ({ text }) => {
-  return <h4>{text}</h4>;
+  return <h2 className="text-black text-h2">{text}</h2>;
 };
 
 export default Title;

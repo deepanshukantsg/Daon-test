@@ -3,15 +3,8 @@ import Link from 'next/link';
 
 const LinkElement = ({ href, children }) => {
   return (
-    <div className="underline-offset-2 hover:underline-offset-4">
-      <Link
-        href={href}
-        style={{
-          textDecoration: 'underline',
-        }}
-      >
-        {children}
-      </Link>
+    <div className="hover:font-semibold">
+      <Link href={href}>{children}</Link>
     </div>
   );
 };
