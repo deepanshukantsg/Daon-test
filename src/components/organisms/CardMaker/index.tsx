@@ -1,5 +1,5 @@
 import React from 'react';
-import Card from '@/components/molecules/Cards';
+import Card from '@/components/molecules/Card';
 
 interface CardMakerRequiredProps {
   text: string;
@@ -10,7 +10,7 @@ interface CardMakerOptionalProps {
   status?: string;
   tagColor?: string;
   tagText?: string;
-  userCard?: boolean;
+  avatar?: boolean;
 }
 
 interface CardMakerProps
@@ -23,7 +23,7 @@ const defaultProps: CardMakerOptionalProps = {
   status: '',
   tagColor: '',
   tagText: '',
-  userCard: true,
+  avatar: false,
 };
 
 const CardMaker = ({
@@ -33,24 +33,21 @@ const CardMaker = ({
   status,
   tagColor,
   tagText,
-  userCard,
+  avatar,
 }: CardMakerProps) => {
   return text ? (
     <Card
       imgSrc={imgSrc}
       imgAlt={imgAlt}
-      text={userCard ? `Name: ${text}` : text}
+      text={`Name: ${text}`}
       status={status ? 'active' : 'inactive'}
       tagColor={tagColor}
       tagText={tagText}
-      avatar={userCard}
-      textColor={userCard ? 'white' : ''}
+      avatar={avatar}
+      textColor="white"
     />
   ) : (
-    <Card
-      text={userCard ? 'No user logged in' : 'Not available'}
-      status="inactive"
-    />
+    <Card text="No user logged in" status="inactive" />
   );
 };
 

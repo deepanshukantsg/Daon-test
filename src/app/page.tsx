@@ -13,23 +13,15 @@ const Home = async () => {
         pageName="Home"
         pageDescription="This is an example of using session on a React Server Component"
       />
-      {session?.user?.name ? (
-        <CardMaker
-          text={`Name: ${session?.user?.name}`}
-          imgSrc={session.user.image}
-          imgAlt={session.user.name}
-          status="active"
-          tagColor="orange"
-          tagText="active"
-        />
-      ) : (
-        <CardMaker
-          text="No user logged in"
-          status="inactive"
-          tagColor="red"
-          tagText="inactive"
-        />
-      )}
+      <CardMaker
+        text={session?.user?.name}
+        imgSrc={session?.user?.image}
+        imgAlt={session?.user?.name}
+        status="active"
+        tagColor="orange"
+        tagText="active"
+        avatar
+      />
     </>
   );
 };

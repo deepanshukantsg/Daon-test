@@ -14,12 +14,14 @@ const AuthButton = () => {
       action={signOut}
       text="Sign out"
       userName={session?.user?.name}
+      textColor="white"
     />
   ) : (
     <UserNameButton
       action={signIn}
       text="Sign in"
       userName={session?.user?.name}
+      textColor="white"
     />
   );
 };

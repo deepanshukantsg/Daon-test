@@ -1,6 +1,6 @@
 import React from 'react';
-import CardMaker from '@/components/organisms/CardMaker';
 import PageHeader from '@/components/organisms/PageHeader';
+import CardMaker from '@/components/organisms/CardMaker';
 
 async function getData() {
   const res = await fetch(
@@ -16,20 +16,10 @@ const Cats = async () => {
   const data = await getData();
 
   return (
-    <div>
+    <>
       <PageHeader pageName="Cats" pageDescription="Cats from the API" />
-      {data.map((cat) => {
-        return (
-          <CardMaker
-            key={cat.id}
-            text={cat?.id}
-            imgSrc={cat?.url}
-            imgAlt={cat?.name}
-            status="active"
-          />
-        );
-      })}
-    </div>
+      <CardMaker text={data[6].id} imgSrc={data[6].url} imgAlt={data[6].id} />
+    </>
   );
 };
 

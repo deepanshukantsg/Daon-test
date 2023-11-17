@@ -1,5 +1,5 @@
 import React from 'react';
-import NavbarLinks from '@/components/molecules/navbarLinks';
+import NavbarLinks from '@/components/molecules/NavbarLinks';
 import AuthButton from '../AuthButton';
 
 const Navbar = () => {
@@ -13,12 +13,16 @@ const Navbar = () => {
       name: 'Protected',
     },
     {
+      href: '/serverAction',
+      name: 'ServerAction',
+    },
+    {
       href: '/apiFromServer',
-      name: 'API from Server',
+      name: 'APIfromServer',
     },
     {
       href: '/apiFromClient',
-      name: 'API from Client',
+      name: 'APIfromClient',
     },
     {
       href: '/cats',

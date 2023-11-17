@@ -27,7 +27,7 @@ const ApiFromServer = async () => {
         text={username?.name}
         imgSrc={avatar.avatar}
         imgAlt="user-avatar"
-        userCard
+        avatar
       />
     </>
   );

@@ -38,6 +38,7 @@ const ApiFromClient = () => {
         status="inactive"
         tagColor="blue"
         tagText="new"
+        avatar
       />
     </>
   );

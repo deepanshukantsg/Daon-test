@@ -1,5 +1,5 @@
 import React from 'react';
-import LinkElement from '@/components/atoms/links';
+import LinkElement from '@/components/atoms/LinkElement';
 
 const NavbarLinks = ({ pages }) => {
   return (
