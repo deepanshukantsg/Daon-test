@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-// route handlers are useful to call this api on client side and keep the api key secret.
+// route handlers are useful to call apis on client side and keep the api key secret.
 // this route is an example but its not used in the app.
 
 export async function GET() {
