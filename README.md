@@ -115,4 +115,4 @@ This project has the following implemented:
 
 **templates** - it will be used in the page-level, if necessary. It will add styles to place the organisms into a layout.
 
-**pages** - composed by templates (if needed) and organisms. It receives the data and pass it down.
+**pages** - are composed by templates (if needed) and organisms. It will receive the data and pass it down to organisms.
