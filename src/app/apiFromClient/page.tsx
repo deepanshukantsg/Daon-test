@@ -9,14 +9,14 @@ const ApiFromClient = () => {
   const [avatar, setAvatar] = useState('');
 
   useEffect(() => {
-    fetch('/api/getUser')
+    fetch('/api/get-user')
       .then((res) => {
         return res.json();
       })
       .then((data) => {
         return setName(data.name);
       });
-    fetch('/api/getAvatar')
+    fetch('/api/get-avatar')
       .then((res) => {
         return res.json();
       })
@@ -29,7 +29,7 @@ const ApiFromClient = () => {
     <>
       <PageHeader
         pageName="API from Client"
-        pageDescription="This is an example for calling the api/getUser on a client component"
+        pageDescription="This is an example for calling the api/get-user on a client component"
       />
       <CardMaker
         text={name}
