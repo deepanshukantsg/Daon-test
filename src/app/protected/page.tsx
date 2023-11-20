@@ -1,6 +1,7 @@
 import React from 'react';
+import PageHeader from '@/components/organisms/PageHeader';
 
-const page = async () => {
+const Protected = async () => {
   /* We will not use this approach, we are protecting this route using middleware.
   const session = await getServerSession();
   if (!session || !session.user) {
@@ -8,11 +9,11 @@ const page = async () => {
   } */
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <h4>Protected route example page</h4>
-      <p>You will only see it if you are authenticated</p>
-    </div>
+    <PageHeader
+      pageName="Protected page"
+      pageDescription="You will only see it if you are authenticated"
+    />
   );
 };
 
-export default page;
+export default Protected;

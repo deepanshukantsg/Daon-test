@@ -1,8 +1,16 @@
 import React from 'react';
 import { headers } from 'next/headers';
+import CardMaker from '@/components/organisms/CardMaker';
+import PageHeader from '@/components/organisms/PageHeader';
 
 const ApiFromServer = async () => {
-  const data = await fetch('http://localhost:3000/api/getUser', {
+  const username = await fetch('http://localhost:3000/api/get-user', {
+    method: 'GET',
+    headers: headers(),
+  }).then((res) => {
+    return res.json();
+  });
+  const avatar = await fetch('http://localhost:3000/api/get-avatar', {
     method: 'GET',
     headers: headers(),
   }).then((res) => {
@@ -10,10 +18,18 @@ const ApiFromServer = async () => {
   });
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <h4>Example of calling the getUser api/getUser on a server component</h4>
-      <p>{data?.name}</p>
-    </div>
+    <>
+      <PageHeader
+        pageName="API from Server"
+        pageDescription="Example of calling the getUser api/get-user on a server component"
+      />
+      <CardMaker
+        text={username?.name}
+        imgSrc={avatar.avatar}
+        imgAlt="user-avatar"
+        avatar
+      />
+    </>
   );
 };
 
