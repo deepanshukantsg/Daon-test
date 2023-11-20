@@ -104,3 +104,15 @@ This project has the following implemented:
 
 - Tailwind CSS
 - ESlint
+
+### Atomic Design Structure
+
+**atoms** - are composed by one html element, 90% of styling is made here.
+
+**molecules** - are composed by atoms that function together as a unit. It can add styles for this group like padding, flex, etc. Note that there’s no logic or changes in the context at this level.
+
+**organisms** - are composed by atoms or molecules, it can also contain another organism. They form distinct sections of an interface. It contains all the logic to display the data received from pages and there's no styles. It can access context, states and also fetch some data if needed. 
+
+**templates** - it will be used in the page-level, if necessary. It will add styles to place the organisms into a layout.
+
+**pages** - composed by templates (if needed) and organisms. It receives the data and pass it down.
