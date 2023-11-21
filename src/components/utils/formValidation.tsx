@@ -1,17 +1,28 @@
-import * as yup from 'yup';
+import { z } from 'zod';
 
-const validation = yup.object({
-  test: yup.number().positive().integer(),
-  firstName: yup.string(),
-  lastName: yup.string(),
-  email: yup.string().email().required('Required Field'),
-  password: yup
-    .string()
-    .matches(
-      /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,32}$/,
-      'Your password must contain 1 special character, be at least 8 digits and no more than 32',
-    )
-    .required('Required Field'),
-});
+export const userFormValidation = z
+  .object({
+    // test: z.number().positive(),
+    firstName: z.string(),
+    lastName: z.string(),
+    email: z.string().min(1, { message: 'Email is required' }).email({
+      message: 'Must be a valid email',
+    }),
+    password: z
+      .string()
+      .min(6, { message: 'Password must be atleast 6 characters' }),
+    confirmPassword: z
+      .string()
+      .min(1, { message: 'Confirm Password is required' }),
+  })
+  .refine(
+    (data) => {
+      return data.password === data.confirmPassword;
+    },
+    {
+      path: ['confirmPassword'],
+      message: "Password don't match",
+    },
+  );
 
-export default validation;
+export type UserFormProps = z.infer<typeof userFormValidation>;

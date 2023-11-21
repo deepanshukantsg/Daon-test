@@ -3,17 +3,12 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import Input from '@/components/atoms/Input';
-import schema from '@/components/utils/formValidation';
-
-type Inputs = {
-  test: number;
-  firstName?: string;
-  lastName?: string;
-  email: string;
-  password: string;
-};
+import { zodResolver } from '@hookform/resolvers/zod';
+// import Input from '@/components/atoms/Input';
+import {
+  userFormValidation,
+  UserFormProps,
+} from '@/components/utils/formValidation';
 
 interface FormMakerProps {
   userName?: string;
@@ -27,21 +22,21 @@ const FormMaker = ({ userName }: FormMakerProps) => {
   const {
     register,
     handleSubmit,
-    control,
-    watch,
+    // control,
     formState: { errors },
-  } = useForm<Inputs>({ mode: 'onChange', resolver: yupResolver(schema) });
+  } = useForm<UserFormProps>({
+    mode: 'onChange',
+    resolver: zodResolver(userFormValidation),
+  });
 
-  const onSubmit: SubmitHandler<Inputs> = (data) => {
+  const onSubmit: SubmitHandler<UserFormProps> = (data) => {
     return console.log(data);
   };
-
-  console.log(watch('email'));
 
   return (
     <form className="bg-gray p-8" onSubmit={handleSubmit(onSubmit)}>
       <div className="flex flex-col gap-4 ">
-        <Input control={control} name="test" rules={{ required: true }} />
+        {/* <Input control={control} name="test" rules={{ required: true }} /> */}
         <input
           defaultValue={userName || null}
           {...register('firstName')}
@@ -53,25 +48,26 @@ const FormMaker = ({ userName }: FormMakerProps) => {
           placeholder="Last Name"
         />
         <div className="flex flex-col">
-          <input
-            defaultValue="@"
-            {...register('email', { required: 'This field is required' })}
-            placeholder="email"
-          />
+          <input defaultValue="@" {...register('email')} placeholder="email" />
           {errors.email && (
             <span className="text-red text-sm">{errors.email.message}</span>
           )}
         </div>
         <div className="flex flex-col">
-          <input
-            {...register('password', {
-              required: 'This field is required',
-              minLength: { value: 4, message: 'Min length is 4' },
-            })}
-            placeholder="password"
-          />
+          <input {...register('password')} placeholder="Password" />
           {errors.password && (
             <span className="text-red text-sm">{errors.password?.message}</span>
+          )}
+        </div>
+        <div className="flex flex-col">
+          <input
+            {...register('confirmPassword')}
+            placeholder="Confirm password"
+          />
+          {errors.confirmPassword && (
+            <span className="text-red text-sm">
+              {errors.confirmPassword?.message}
+            </span>
           )}
         </div>
         <input type="submit" />

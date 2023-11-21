@@ -8,14 +8,14 @@ type FormValues = {
 
 const Input = ({ control, name, rules }: UseControllerProps<FormValues>) => {
   const { field, fieldState } = useController({ control, name, rules });
-
+  console.log(field, fieldState);
   return (
     <div>
       <input {...field} placeholder={name} />
       <p className="text-red text-sm">{fieldState.isTouched && 'Touched'}</p>
       <p className="text-red text-sm">{fieldState.isDirty && 'Dirty'}</p>
       <p className="text-red text-sm">
-        {fieldState.invalid ? 'invalid' : 'valid'}
+        {fieldState.invalid && 'Invalid characters'}
       </p>
     </div>
   );
