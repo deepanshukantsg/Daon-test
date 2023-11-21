@@ -4,7 +4,6 @@
 import React from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-// import Input from '@/components/atoms/Input';
 import {
   userFormValidation,
   UserFormProps,
@@ -22,11 +21,17 @@ const FormMaker = ({ userName }: FormMakerProps) => {
   const {
     register,
     handleSubmit,
-    // control,
-    formState: { errors },
+    formState: { errors, touchedFields, dirtyFields },
   } = useForm<UserFormProps>({
     mode: 'onChange',
     resolver: zodResolver(userFormValidation),
+    defaultValues: {
+      firstName: userName || 'leon',
+      lastName: userName || 'john',
+      email: '@',
+      password: 'p',
+      confirmPassword: 'confirm p',
+    },
   });
 
   const onSubmit: SubmitHandler<UserFormProps> = (data) => {
@@ -36,19 +41,10 @@ const FormMaker = ({ userName }: FormMakerProps) => {
   return (
     <form className="bg-gray p-8" onSubmit={handleSubmit(onSubmit)}>
       <div className="flex flex-col gap-4 ">
-        {/* <Input control={control} name="test" rules={{ required: true }} /> */}
-        <input
-          defaultValue={userName || null}
-          {...register('firstName')}
-          placeholder="First Name"
-        />
-        <input
-          defaultValue={userName || null}
-          {...register('lastName')}
-          placeholder="Last Name"
-        />
+        <input {...register('firstName')} placeholder="First Name" />
+        <input {...register('lastName')} placeholder="Last Name" />
         <div className="flex flex-col">
-          <input defaultValue="@" {...register('email')} placeholder="email" />
+          <input {...register('email')} placeholder="email" />
           {errors.email && (
             <span className="text-red text-sm">{errors.email.message}</span>
           )}
@@ -70,6 +66,8 @@ const FormMaker = ({ userName }: FormMakerProps) => {
             </span>
           )}
         </div>
+        {touchedFields.firstName && 'Touched firstName'}
+        {dirtyFields.firstName && 'dirty firstName'}
         <input type="submit" />
       </div>
     </form>

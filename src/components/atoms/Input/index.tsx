@@ -8,7 +8,7 @@ type FormValues = {
 
 const Input = ({ control, name, rules }: UseControllerProps<FormValues>) => {
   const { field, fieldState } = useController({ control, name, rules });
-  console.log(field, fieldState);
+
   return (
     <div>
       <input {...field} placeholder={name} />
