@@ -13,20 +13,19 @@ import { FieldsListType } from '@/components/utils/commonTypes';
 import Button from '@/components/atoms/Button';
 import FormInput from '@/components/molecules/formElements/FormInput';
 
-interface FormMakerRequiredProps {
+interface FormMakerProps {
   fieldsList: FieldsListType;
 }
-interface FormMakerOptionalProps {
-  userName?: string;
-}
 
-type FormMakerProps = FormMakerRequiredProps & FormMakerOptionalProps;
+const FormMaker = ({ fieldsList }: FormMakerProps) => {
+  const defaultValuesObject = () => {
+    const defaultValuesResult: Record<string, string> = {};
+    fieldsList.forEach((field) => {
+      defaultValuesResult[field.name] = field.defaultValue;
+    });
+    return defaultValuesResult as UserFormProps;
+  };
 
-const defaultProps: FormMakerOptionalProps = {
-  userName: '',
-};
-
-const FormMaker = ({ userName, fieldsList }: FormMakerProps) => {
   const {
     register,
     control,
@@ -35,13 +34,7 @@ const FormMaker = ({ userName, fieldsList }: FormMakerProps) => {
   } = useForm<UserFormProps>({
     mode: 'onChange',
     resolver: zodResolver(userFormValidation),
-    defaultValues: {
-      firstName: userName || 'leon',
-      lastName: userName || 'john',
-      email: '@',
-      password: 'p',
-      confirmPassword: 'confirm p',
-    },
+    defaultValues: defaultValuesObject(),
   });
 
   const onSubmit: SubmitHandler<UserFormProps> = (data) => {
@@ -74,7 +67,5 @@ const FormMaker = ({ userName, fieldsList }: FormMakerProps) => {
     </>
   );
 };
-
-FormMaker.defaultProps = defaultProps;
 
 export default FormMaker;

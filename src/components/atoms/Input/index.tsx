@@ -8,10 +8,7 @@ import React, {
 
 export type InputProps = {
   name: string;
-} & Omit<
-  DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>,
-  'size'
->;
+} & DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>;
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({

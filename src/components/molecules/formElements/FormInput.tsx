@@ -11,7 +11,7 @@ type FormInputRequiredProps<TFormValues> = {
 
 type FormInputOptionalProps<TFormValues> = {
   label?: string;
-  register?: UseFormRegister<TFormValues>;
+  register?: UseFormRegister<TFormValues>; // understand these types.
   errors?: Partial<DeepMap<TFormValues, FieldErrors>>;
   touchedFields?: Partial<DeepMap<TFormValues, true>>;
   dirtyFields?: Partial<DeepMap<TFormValues, true>>;

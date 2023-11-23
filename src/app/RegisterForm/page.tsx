@@ -7,23 +7,28 @@ const fieldsList: FieldsListType = [
   {
     name: 'firstName',
     label: 'First Name',
+    defaultValue: 'jhon',
   },
   {
     name: 'lastName',
     label: 'Last Name',
+    defaultValue: 'doe',
   },
   {
     name: 'email',
     label: 'Email',
     type: 'email',
+    defaultValue: '@',
   },
   {
     name: 'password',
     label: 'Password',
+    defaultValue: '',
   },
   {
     name: 'confirmPassword',
     label: 'Confirm Password',
+    defaultValue: '',
   },
 ];
 
