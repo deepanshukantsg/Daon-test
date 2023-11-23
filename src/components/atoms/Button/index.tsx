@@ -2,11 +2,25 @@
 
 import React from 'react';
 
-const Button = ({ text, action }) => {
+interface ButtonRequiredProps {
+  text: string;
+  action: () => void;
+}
+interface ButtonOptionalProps {
+  type?: 'button' | 'submit';
+}
+
+type ButtonProps = ButtonRequiredProps & ButtonOptionalProps;
+
+const defaultProps = {
+  type: '',
+};
+
+const Button = ({ text, action, type }: ButtonProps) => {
   return (
     <button
       className="bg-blue p-2 text-white rounded-md"
-      type="button"
+      type={type === 'submit' ? 'submit' : 'button'}
       onClick={() => {
         action();
       }}
@@ -15,5 +29,7 @@ const Button = ({ text, action }) => {
     </button>
   );
 };
+
+Button.defaultProps = defaultProps;
 
 export default Button;

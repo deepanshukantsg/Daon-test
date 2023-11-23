@@ -1,24 +1,32 @@
 /* eslint-disable react/jsx-props-no-spreading */
-import React from 'react';
-import { useController, UseControllerProps } from 'react-hook-form';
+/* eslint-disable react/display-name */
+import React, {
+  forwardRef,
+  DetailedHTMLProps,
+  InputHTMLAttributes,
+} from 'react';
 
-type FormValues = {
-  test: string;
-};
+export type InputProps = {
+  name: string;
+} & Omit<
+  DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>,
+  'size'
+>;
 
-const Input = ({ control, name, rules }: UseControllerProps<FormValues>) => {
-  const { field, fieldState } = useController({ control, name, rules });
-
-  return (
-    <div>
-      <input {...field} placeholder={name} />
-      <p className="text-red text-sm">{fieldState.isTouched && 'Touched'}</p>
-      <p className="text-red text-sm">{fieldState.isDirty && 'Dirty'}</p>
-      <p className="text-red text-sm">
-        {fieldState.invalid && 'Invalid characters'}
-      </p>
-    </div>
-  );
-};
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({
+    name, type = 'text', placeholder, ...props
+  }, ref) => {
+    return (
+      <input
+        ref={ref}
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        {...props}
+      />
+    );
+  },
+);
 
 export default Input;
