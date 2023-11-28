@@ -3,22 +3,41 @@ import ImageElement from '@/components/atoms/ImageElement';
 import icons from 'assets/icons';
 import Button from '../../atoms/Button/index';
 
-type UserNameButtonProps = {
+type UserNameButtonRequiredProps = {
   action: () => void;
-  text: string;
-  userName: string;
+  buttonText: string;
+};
+type UserNameButtonOptionalProps = {
+  userName?: string;
+  text?: string;
 };
 
-const UserNameButton = ({ action, text, userName }: UserNameButtonProps) => {
+type UserNameButtonProps = UserNameButtonRequiredProps &
+  UserNameButtonOptionalProps;
+
+const defaultProps = {
+  text: '',
+  userName: '',
+};
+
+const UserNameButton = ({
+  action,
+  text,
+  buttonText,
+  userName,
+}: UserNameButtonProps) => {
   return (
     <div
       className={`flex items-center gap-1 pl-2 pr-2 ${
         userName && 'border-s-2 border-gray'
       }`}
     >
-      {userName && (
+      {userName ? (
         <>
-          <p>{userName || 'Not signed in'}</p>
+          <div>
+            <p>You are logged as</p>
+            <p>{userName}</p>
+          </div>
           <ImageElement
             imgSrc={icons.password.path}
             width={16}
@@ -26,10 +45,14 @@ const UserNameButton = ({ action, text, userName }: UserNameButtonProps) => {
             imgAlt="icon"
           />
         </>
+      ) : (
+        <p>{text && text}</p>
       )}
-      <Button action={action} text={text} />
+      <Button action={action} text={buttonText} />
     </div>
   );
 };
+
+UserNameButton.defaultProps = defaultProps;
 
 export default UserNameButton;

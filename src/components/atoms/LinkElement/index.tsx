@@ -1,9 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 
-const LinkElement = ({ href, children }) => {
+interface LinkElementProps {
+  href: string;
+  children: React.ReactNode;
+}
+
+const LinkElement = ({ href, children }: LinkElementProps) => {
   return (
-    <div className="hover:font-semibold">
+    <div className="hover:font-semibold text-white">
       <Link href={href}>{children}</Link>
     </div>
   );

@@ -24,20 +24,13 @@ const CardMaker = ({ cardsList }: CardMakerProps) => {
         tagColor={card.tagColor}
         tagText={card.tagText}
         avatar={card.avatar}
-        textColor="white"
       />
     );
   }
 
   return (cardsList as CatProps[]).map((card) => {
     return (
-      <Card
-        key={card.id}
-        imgSrc={card.url}
-        imgAlt={card.id}
-        text={card.id}
-        textColor="white"
-      />
+      <Card key={card.id} imgSrc={card.url} imgAlt={card.id} text={card.id} />
     );
   });
 };

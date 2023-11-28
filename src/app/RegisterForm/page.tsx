@@ -2,6 +2,7 @@ import React from 'react';
 import FormMaker from '@/components/organisms/FormMaker';
 import PageInfo from '@/components/molecules/PageInfo';
 import { FieldsListType } from '@/components/utils/commonTypes';
+import AuthButton from '@/components/organisms/AuthButton';
 
 const fieldsList: FieldsListType = [
   {
@@ -37,6 +38,7 @@ const RegisterForm = () => {
     <>
       <PageInfo pageName="Sign Up" pageDescription="using react-hook-form" />
       <FormMaker fieldsList={fieldsList} />
+      <AuthButton />
     </>
   );
 };

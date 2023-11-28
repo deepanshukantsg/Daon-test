@@ -12,16 +12,14 @@ const AuthButton = () => {
   return session ? (
     <UserNameButton
       action={signOut}
-      text="Sign out"
-      userName={session?.user?.name}
-      textColor="white"
+      buttonText="Sign out"
+      userName={session?.user?.name ?? ''}
     />
   ) : (
     <UserNameButton
       action={signIn}
-      text="Sign in"
-      userName={session?.user?.name}
-      textColor="white"
+      buttonText="Sign in"
+      text="Login with your github account:"
     />
   );
 };
