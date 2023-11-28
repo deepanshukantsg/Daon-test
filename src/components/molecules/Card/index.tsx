@@ -1,6 +1,5 @@
 import React from 'react';
 import ImageElement from '@/components/atoms/ImageElement';
-import Paragraph from '@/components/atoms/texts/Paragraph';
 import Tag from '@/components/atoms/Tag';
 
 interface CardRequiredProps {
@@ -8,7 +7,6 @@ interface CardRequiredProps {
 }
 
 interface CardOptionalProps {
-  textColor?: 'black' | 'white';
   imgSrc?: string;
   imgAlt?: string;
   status?: string;
@@ -17,10 +15,9 @@ interface CardOptionalProps {
   avatar?: boolean;
 }
 
-interface CardProps extends CardRequiredProps, CardOptionalProps {}
+export interface CardProps extends CardRequiredProps, CardOptionalProps {}
 
 const defaultProps: CardOptionalProps = {
-  textColor: 'black',
   imgSrc: '',
   imgAlt: '',
   status: '',
@@ -33,7 +30,6 @@ const Card = ({
   imgSrc,
   imgAlt,
   text,
-  textColor,
   status,
   tagText,
   tagColor,
@@ -51,7 +47,7 @@ const Card = ({
       {!!imgSrc && (
         <ImageElement imgSrc={imgSrc} imgAlt={imgAlt} avatar={avatar} />
       )}
-      <Paragraph text={text} textColor={textColor} />
+      <p>{text}</p>
     </div>
   );
 };

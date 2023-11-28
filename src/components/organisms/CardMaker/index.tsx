@@ -1,56 +1,44 @@
 import React from 'react';
-import Card from '@/components/molecules/Card';
+import Card, { CardProps } from '@/components/molecules/Card';
 
-interface CardMakerRequiredProps {
-  text: string;
-}
-interface CardMakerOptionalProps {
-  imgSrc?: string;
-  imgAlt?: string;
-  status?: string;
-  tagColor?: string;
-  tagText?: string;
-  avatar?: boolean;
+type CatProps = {
+  id: string;
+  url: string;
+};
+interface CardMakerProps {
+  cardsList: Array<CatProps | CardProps>;
 }
 
-interface CardMakerProps
-  extends CardMakerRequiredProps,
-    CardMakerOptionalProps {}
+const CardMaker = ({ cardsList }: CardMakerProps) => {
+  if (cardsList.length === 0) {
+    return <Card text="No user logged in" status="inactive" />;
+  }
+  if (cardsList.length === 1) {
+    const card = cardsList[0] as CardProps;
+    return (
+      <Card
+        imgSrc={card.imgSrc}
+        imgAlt={card.imgAlt}
+        text={card.text}
+        status={card.status}
+        tagColor={card.tagColor}
+        tagText={card.tagText}
+        avatar={card.avatar}
+        textColor="white"
+      />
+    );
+  }
 
-const defaultProps: CardMakerOptionalProps = {
-  imgSrc: '',
-  imgAlt: '',
-  status: '',
-  tagColor: '',
-  tagText: '',
-  avatar: false,
+  return (cardsList as CatProps[]).map((card) => {
+    return (
+      <Card
+        key={card.id}
+        imgSrc={card.url}
+        imgAlt={card.id}
+        text={card.id}
+        textColor="white"
+      />
+    );
+  });
 };
-
-const CardMaker = ({
-  imgSrc,
-  imgAlt,
-  text,
-  status,
-  tagColor,
-  tagText,
-  avatar,
-}: CardMakerProps) => {
-  return text ? (
-    <Card
-      imgSrc={imgSrc}
-      imgAlt={imgAlt}
-      text={`Name: ${text}`}
-      status={status ? 'active' : 'inactive'}
-      tagColor={tagColor}
-      tagText={tagText}
-      avatar={avatar}
-      textColor="white"
-    />
-  ) : (
-    <Card text="No user logged in" status="inactive" />
-  );
-};
-
-CardMaker.defaultProps = defaultProps;
-
 export default CardMaker;

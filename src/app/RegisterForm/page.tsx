@@ -1,6 +1,6 @@
 import React from 'react';
 import FormMaker from '@/components/organisms/FormMaker';
-import PageHeader from '@/components/organisms/PageHeader';
+import PageInfo from '@/components/molecules/PageInfo';
 import { FieldsListType } from '@/components/utils/commonTypes';
 
 const fieldsList: FieldsListType = [
@@ -35,7 +35,7 @@ const fieldsList: FieldsListType = [
 const RegisterForm = () => {
   return (
     <>
-      <PageHeader pageName="Sign Up" pageDescription="using react-hook-form" />
+      <PageInfo pageName="Sign Up" pageDescription="using react-hook-form" />
       <FormMaker fieldsList={fieldsList} />
     </>
   );

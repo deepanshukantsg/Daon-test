@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import CardMaker from '@/components/organisms/CardMaker';
-import PageHeader from '@/components/organisms/PageHeader';
+import Card from '@/components/molecules/Card';
+import PageInfo from '@/components/molecules/PageInfo';
 
 const ApiFromClient = () => {
   const [name, setName] = useState('');
@@ -27,11 +27,11 @@ const ApiFromClient = () => {
 
   return (
     <>
-      <PageHeader
+      <PageInfo
         pageName="API from Client"
         pageDescription="This is an example for calling the api/get-user on a client component"
       />
-      <CardMaker
+      <Card
         text={name}
         imgSrc={avatar}
         imgAlt={name}

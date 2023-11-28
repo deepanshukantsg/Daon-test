@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 
-const DisplayCards = ({ children }) => {
+type DisplayCardsChildren = { children: ReactNode };
+
+const DisplayCards: React.FC<DisplayCardsChildren> = ({
+  children,
+}: DisplayCardsChildren) => {
   return (
-    <div className="flex justify-center gap-4 bg-gray p-6">{children}</div>
+    <div className="flex flex-wrap justify-center gap-4 bg-gray p-6">
+      {children}
+    </div>
   );
 };
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { headers } from 'next/headers';
-import CardMaker from '@/components/organisms/CardMaker';
-import PageHeader from '@/components/organisms/PageHeader';
+import Card from '@/components/molecules/Card';
+import PageInfo from '@/components/molecules/PageInfo';
 
 const ApiFromServer = async () => {
   const username = await fetch('http://localhost:3000/api/get-user', {
@@ -19,11 +19,11 @@ const ApiFromServer = async () => {
 
   return (
     <>
-      <PageHeader
+      <PageInfo
         pageName="API from Server"
         pageDescription="Example of calling the getUser api/get-user on a server component"
       />
-      <CardMaker
+      <Card
         text={username?.name}
         imgSrc={avatar.avatar}
         imgAlt="user-avatar"
