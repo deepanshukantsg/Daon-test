@@ -32,7 +32,8 @@ const FormMaker = ({ fieldsList }: FormMakerProps) => {
     handleSubmit,
     formState: { errors, touchedFields, dirtyFields },
   } = useForm<UserFormProps>({
-    mode: 'onChange',
+    mode: 'onSubmit',
+    reValidateMode: 'onSubmit',
     resolver: zodResolver(userFormValidation),
     defaultValues: defaultValuesObject(),
   });
@@ -61,7 +62,13 @@ const FormMaker = ({ fieldsList }: FormMakerProps) => {
             />
           );
         })}
-        <Button text="Submit" action={() => {}} />
+        <Button
+          type="submit"
+          text="Submit"
+          action={() => {
+            console.log(data);
+          }}
+        />
       </form>
       <DevTool control={control} />
     </>

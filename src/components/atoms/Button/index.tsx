@@ -4,9 +4,9 @@ import React from 'react';
 
 interface ButtonRequiredProps {
   text: string;
-  action: () => void;
 }
 interface ButtonOptionalProps {
+  action?: () => void;
   type?: 'button' | 'submit';
 }
 
@@ -14,6 +14,7 @@ type ButtonProps = ButtonRequiredProps & ButtonOptionalProps;
 
 const defaultProps = {
   type: '',
+  action: () => {},
 };
 
 const Button = ({ text, action, type }: ButtonProps) => {
@@ -22,7 +23,7 @@ const Button = ({ text, action, type }: ButtonProps) => {
       className="bg-blue p-2 text-white rounded-md"
       type={type === 'submit' ? 'submit' : 'button'}
       onClick={() => {
-        action();
+        if (type !== 'submit') action?.();
       }}
     >
       {text}

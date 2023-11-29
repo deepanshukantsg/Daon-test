@@ -28,4 +28,25 @@ const Cats = async () => {
   );
 };
 
+// CONST GATOS = [
+//   {
+//     TEXT: data[6].id
+//   }
+// ]
+
+// <Template pageName="Cats" pageDescription="Cats from the API">
+//   <DisplayCards>
+//     <CardMaker data={[GATOS]} />
+//     </DisplayCards>
+//   </Template>
+
+// src/template props
+// <>
+//   <PageInfo pageName="prop.pageName" pageDescription="props.pageDescription" />
+//  <MainHeader>Página</MainHeader>;
+//   <div>
+//     {children}
+//   </div>
+// </>
+
 export default Cats;
