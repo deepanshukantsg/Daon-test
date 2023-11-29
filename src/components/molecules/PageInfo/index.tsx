@@ -1,13 +1,15 @@
 import React from 'react';
 
-type PageInfoRequiredProps = {
+interface PageInfoRequiredProps {
   pageName: string;
   pageDescription: string;
-};
+}
 
-type PageInfoOptionalProps = { extraText?: string };
+interface PageInfoOptionalProps {
+  extraText?: string;
+}
 
-type PageInfoProps = PageInfoRequiredProps & PageInfoOptionalProps;
+interface PageInfoProps extends PageInfoRequiredProps, PageInfoOptionalProps {}
 
 const defaultProps: PageInfoOptionalProps = { extraText: '' };
 

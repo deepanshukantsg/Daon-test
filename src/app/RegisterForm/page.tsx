@@ -1,8 +1,9 @@
 import React from 'react';
 import FormMaker from '@/components/organisms/FormMaker';
-import { FieldsListType } from '@/components/utils/commonTypes';
+import { FieldsListType, InputFieldType } from '@/components/utils/commonTypes';
 import AuthButton from '@/components/organisms/AuthButton';
 import Template from '@/components/templates/layouts/Template';
+import { UserFormProps } from '@/components/utils/formValidation';
 
 const fieldsList: FieldsListType = [
   {
@@ -36,7 +37,7 @@ const fieldsList: FieldsListType = [
 const RegisterForm = () => {
   return (
     <Template pageName="Sign Up" pageDescription="using react-hook-form">
-      <FormMaker fieldsList={fieldsList} />
+      <FormMaker<UserFormProps, InputFieldType> fieldsList={fieldsList} />
       <AuthButton />
     </Template>
   );

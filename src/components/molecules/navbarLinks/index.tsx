@@ -1,10 +1,10 @@
 import React from 'react';
 import LinkElement from '@/components/atoms/LinkElement';
 
-type PageProps = {
+interface PageProps {
   href: string;
   name: string;
-};
+}
 
 interface NavbarLinksProps {
   pages: PageProps[];

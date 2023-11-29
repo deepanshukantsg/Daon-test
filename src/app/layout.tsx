@@ -1,5 +1,4 @@
 import React from 'react';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { getServerSession } from 'next-auth';
 // eslint-disable-next-line camelcase
 import { Work_Sans } from 'next/font/google';

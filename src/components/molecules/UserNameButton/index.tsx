@@ -3,17 +3,18 @@ import ImageElement from '@/components/atoms/ImageElement';
 import icons from 'assets/icons';
 import Button from '../../atoms/Button/index';
 
-type UserNameButtonRequiredProps = {
+interface UserNameButtonRequiredProps {
   action: () => void;
   buttonText: string;
-};
-type UserNameButtonOptionalProps = {
+}
+interface UserNameButtonOptionalProps {
   userName?: string;
   text?: string;
-};
+}
 
-type UserNameButtonProps = UserNameButtonRequiredProps &
-  UserNameButtonOptionalProps;
+interface UserNameButtonProps
+  extends UserNameButtonRequiredProps,
+    UserNameButtonOptionalProps {}
 
 const defaultProps = {
   text: '',

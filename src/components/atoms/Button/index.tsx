@@ -10,7 +10,7 @@ interface ButtonOptionalProps {
   type?: 'button' | 'submit';
 }
 
-type ButtonProps = ButtonRequiredProps & ButtonOptionalProps;
+interface ButtonProps extends ButtonRequiredProps, ButtonOptionalProps {}
 
 const defaultProps = {
   type: '',

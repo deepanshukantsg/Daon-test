@@ -1,10 +1,10 @@
 import React from 'react';
 import Card, { CardProps } from '@/components/molecules/Card';
 
-type CatProps = {
+interface CatProps {
   id: string;
   url: string;
-};
+}
 interface CardMakerProps {
   cardsList: Array<CatProps | CardProps>;
 }

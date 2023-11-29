@@ -1,29 +1,32 @@
-'use client';
-
-/* eslint-disable react/jsx-props-no-spreading */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useForm, SubmitHandler, FieldValues } from 'react-hook-form';
 import { DevTool } from '@hookform/devtools';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  userFormValidation,
-  UserFormProps,
-} from '@/components/utils/formValidation';
-import { FieldsListType } from '@/components/utils/commonTypes';
+import { userFormValidation } from '@/components/utils/formValidation';
+import { InputFieldType } from '@/components/utils/commonTypes';
 import Button from '@/components/atoms/Button';
 import FormInput from '@/components/molecules/formElements/FormInput';
 
-interface FormMakerProps {
-  fieldsList: FieldsListType;
+interface FormMakerProps<
+  _TFormValues extends FieldValues,
+  TField extends InputFieldType,
+> {
+  fieldsList: TField[];
 }
 
-const FormMaker = ({ fieldsList }: FormMakerProps) => {
-  const defaultValuesObject = () => {
+const FormMaker = <
+  TFormValues extends FieldValues,
+  TField extends InputFieldType,
+>({
+    fieldsList,
+  }: FormMakerProps<TFormValues, TField>) => {
+  const defaultValuesObject = (): Partial<TFormValues> => {
     const defaultValuesResult: Record<string, string> = {};
     fieldsList.forEach((field) => {
       defaultValuesResult[field.name] = field.defaultValue;
     });
-    return defaultValuesResult as UserFormProps;
+    return defaultValuesResult as Partial<TFormValues>;
   };
 
   const {
@@ -31,15 +34,16 @@ const FormMaker = ({ fieldsList }: FormMakerProps) => {
     control,
     handleSubmit,
     formState: { errors, touchedFields, dirtyFields },
-  } = useForm<UserFormProps>({
+  } = useForm<TFormValues>({
     mode: 'onSubmit',
     reValidateMode: 'onSubmit',
     resolver: zodResolver(userFormValidation),
     defaultValues: defaultValuesObject(),
   });
 
-  const onSubmit: SubmitHandler<UserFormProps> = (data) => {
-    return console.log(data);
+  const onSubmit: SubmitHandler<TFormValues> = (data) => {
+    console.log(data);
+    return data;
   };
 
   return (
@@ -50,7 +54,7 @@ const FormMaker = ({ fieldsList }: FormMakerProps) => {
       >
         {fieldsList.map((field) => {
           return (
-            <FormInput
+            <FormInput<TFormValues>
               key={field.name}
               name={field.name}
               register={register}
@@ -62,13 +66,7 @@ const FormMaker = ({ fieldsList }: FormMakerProps) => {
             />
           );
         })}
-        <Button
-          type="submit"
-          text="Submit"
-          action={() => {
-            console.log(data);
-          }}
-        />
+        <Button type="submit" text="Submit" action={() => {}} />
       </form>
       <DevTool control={control} />
     </>

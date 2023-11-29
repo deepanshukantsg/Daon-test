@@ -1,6 +1,8 @@
 import React, { ReactNode } from 'react';
 
-type DisplayCardsProps = { children: ReactNode };
+interface DisplayCardsProps {
+  children: ReactNode;
+}
 
 const DisplayCards: React.FC<DisplayCardsProps> = ({
   children,

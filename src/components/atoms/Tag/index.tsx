@@ -1,6 +1,11 @@
 import React from 'react';
 
-const Tag = ({ tagText, tagColor }) => {
+interface TagProps {
+  tagText: string;
+  tagColor: string;
+}
+
+const Tag = ({ tagText, tagColor }: TagProps) => {
   return (
     <div className={`p-2 rounded-lg  bg-${tagColor} text-white`}>
       {tagText.toUpperCase()}

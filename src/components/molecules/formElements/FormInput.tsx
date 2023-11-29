@@ -1,7 +1,11 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import {
-  DeepMap, FieldErrors, Path, UseFormRegister,
+  DeepMap,
+  FieldErrors,
+  FieldValues,
+  Path,
+  UseFormRegister,
 } from 'react-hook-form';
 import Input, { InputProps } from '@/components/atoms/Input';
 
@@ -9,16 +13,16 @@ type FormInputRequiredProps<TFormValues> = {
   name: Path<TFormValues>;
 } & Omit<InputProps, 'name'>;
 
-type FormInputOptionalProps<TFormValues> = {
+type FormInputOptionalProps<TFormValues extends FieldValues> = {
   label?: string;
   register?: UseFormRegister<TFormValues>;
   errors?: Partial<DeepMap<TFormValues, FieldErrors>>;
   touchedFields?: Partial<DeepMap<TFormValues, true>>;
   dirtyFields?: Partial<DeepMap<TFormValues, true>>;
 };
-
-type FormInputProps<TFormValues> = FormInputRequiredProps<TFormValues> &
-  FormInputOptionalProps<TFormValues>;
+interface FormInputProps<TFormValues extends FieldValues>
+  extends FormInputRequiredProps<TFormValues>,
+    FormInputOptionalProps<TFormValues> {}
 
 const defaultProps = {
   label: '',
@@ -28,7 +32,7 @@ const defaultProps = {
   dirtyFields: {},
 };
 
-const FormInput = ({
+const FormInput = <TFormValues extends FieldValues>({
   name,
   register,
   placeholder,

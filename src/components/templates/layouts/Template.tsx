@@ -1,11 +1,11 @@
 import React, { ReactNode } from 'react';
 import PageInfo from '@/components/molecules/PageInfo';
 
-type TemplateProps = {
+interface TemplateProps {
   pageName: string;
   pageDescription: string;
   children: ReactNode;
-};
+}
 
 const Template: React.FC<TemplateProps> = ({
   pageName,
