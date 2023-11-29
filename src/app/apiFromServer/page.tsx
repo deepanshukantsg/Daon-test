@@ -1,7 +1,7 @@
 import React from 'react';
 import { headers } from 'next/headers';
 import Card from '@/components/molecules/Card';
-import PageInfo from '@/components/molecules/PageInfo';
+import Template from '@/components/templates/layouts/Template';
 
 const ApiFromServer = async () => {
   const username = await fetch('http://localhost:3000/api/get-user', {
@@ -18,18 +18,17 @@ const ApiFromServer = async () => {
   });
 
   return (
-    <>
-      <PageInfo
-        pageName="API from Server"
-        pageDescription="Example of calling the getUser api/get-user on a server component"
-      />
+    <Template
+      pageName="API from Server"
+      pageDescription="Example of calling the getUser api/get-user on a server component"
+    >
       <Card
         text={username?.name}
         imgSrc={avatar.avatar}
         imgAlt="user-avatar"
         avatar
       />
-    </>
+    </Template>
   );
 };
 

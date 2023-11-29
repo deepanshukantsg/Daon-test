@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Card from '@/components/molecules/Card';
-import PageInfo from '@/components/molecules/PageInfo';
+import Template from '@/components/templates/layouts/Template';
 
 const ApiFromClient = () => {
   const [name, setName] = useState('');
@@ -26,11 +26,10 @@ const ApiFromClient = () => {
   }, []);
 
   return (
-    <>
-      <PageInfo
-        pageName="API from Client"
-        pageDescription="This is an example for calling the api/get-user on a client component"
-      />
+    <Template
+      pageName="API from Client"
+      pageDescription="This is an example for calling the api/get-user on a client component"
+    >
       <Card
         text={name}
         imgSrc={avatar}
@@ -40,7 +39,7 @@ const ApiFromClient = () => {
         tagText="new"
         avatar
       />
-    </>
+    </Template>
   );
 };
 

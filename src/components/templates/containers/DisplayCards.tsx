@@ -1,10 +1,10 @@
 import React, { ReactNode } from 'react';
 
-type DisplayCardsChildren = { children: ReactNode };
+type DisplayCardsProps = { children: ReactNode };
 
-const DisplayCards: React.FC<DisplayCardsChildren> = ({
+const DisplayCards: React.FC<DisplayCardsProps> = ({
   children,
-}: DisplayCardsChildren) => {
+}: DisplayCardsProps) => {
   return (
     <div className="flex flex-wrap justify-center gap-4 bg-gray p-6">
       {children}
