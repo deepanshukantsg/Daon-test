@@ -9,7 +9,7 @@ import Button from '@/components/atoms/Button';
 import FormInput from '@/components/molecules/formElements/FormInput';
 
 interface FormMakerProps<
-  _TFormValues extends FieldValues,
+  TFormValues extends FieldValues,
   TField extends InputFieldType,
 > {
   fieldsList: TField[];
@@ -21,14 +21,6 @@ const FormMaker = <
 >({
     fieldsList,
   }: FormMakerProps<TFormValues, TField>) => {
-  const defaultValuesObject = (): Partial<TFormValues> => {
-    const defaultValuesResult: Record<string, string> = {};
-    fieldsList.forEach((field) => {
-      defaultValuesResult[field.name] = field.defaultValue;
-    });
-    return defaultValuesResult as Partial<TFormValues>;
-  };
-
   const {
     register,
     control,
@@ -38,7 +30,6 @@ const FormMaker = <
     mode: 'onSubmit',
     reValidateMode: 'onSubmit',
     resolver: zodResolver(userFormValidation),
-    defaultValues: defaultValuesObject(),
   });
 
   const onSubmit: SubmitHandler<TFormValues> = (data) => {

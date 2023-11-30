@@ -1,7 +1,6 @@
 export type InputFieldType = {
   name: string;
   label: string;
-  defaultValue: string;
   type?: string;
 };
 
