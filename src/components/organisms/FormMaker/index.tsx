@@ -1,6 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { useForm, SubmitHandler, FieldValues } from 'react-hook-form';
+import {
+  useForm,
+  SubmitHandler,
+  FieldValues,
+  Path,
+  DeepMap,
+  FieldErrors,
+} from 'react-hook-form';
 import { DevTool } from '@hookform/devtools';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { userFormValidation } from '@/components/utils/formValidation';
@@ -8,19 +15,17 @@ import { InputFieldType } from '@/components/utils/commonTypes';
 import Button from '@/components/atoms/Button';
 import FormInput from '@/components/molecules/formElements/FormInput';
 
-interface FormMakerProps<
-  TFormValues extends FieldValues,
-  TField extends InputFieldType,
-> {
-  fieldsList: TField[];
+export type Field<TFormValues> = {
+  name: Path<TFormValues>;
+} & Omit<InputFieldType, 'name'>;
+
+interface FormMakerProps<TFormValues extends FieldValues> {
+  fieldsList: Field<TFormValues>[];
 }
 
-const FormMaker = <
-  TFormValues extends FieldValues,
-  TField extends InputFieldType,
->({
-    fieldsList,
-  }: FormMakerProps<TFormValues, TField>) => {
+const FormMaker = <TFormValues extends FieldValues>({
+  fieldsList,
+}: FormMakerProps<TFormValues>) => {
   const {
     register,
     control,
@@ -51,9 +56,13 @@ const FormMaker = <
               register={register}
               label={field.label}
               type={field.type}
-              errors={errors}
-              touchedFields={touchedFields}
-              dirtyFields={dirtyFields}
+              errors={errors as Partial<DeepMap<TFormValues, FieldErrors>>}
+              touchedFields={
+                touchedFields as Partial<DeepMap<TFormValues, boolean>>
+              }
+              dirtyFields={
+                dirtyFields as Partial<DeepMap<TFormValues, boolean>>
+              }
             />
           );
         })}
