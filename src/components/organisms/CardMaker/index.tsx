@@ -1,13 +1,10 @@
 import React from 'react';
-import Card, { CardProps } from '@/components/molecules/Card';
-
-interface CatProps {
-  id: string;
-  url: string;
-}
-interface CardMakerProps {
-  cardsList: Array<CatProps | CardProps>;
-}
+import Card from '@/components/molecules/Card';
+import {
+  CardMakerProps,
+  CardProps,
+  CatProps,
+} from '@/components/utils/componentTypes';
 
 const CardMaker = ({ cardsList }: CardMakerProps) => {
   if (cardsList.length === 0) {

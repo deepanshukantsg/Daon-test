@@ -1,3 +1,5 @@
+'use client';
+
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import {
@@ -11,7 +13,7 @@ import {
 import { DevTool } from '@hookform/devtools';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { userFormValidation } from '@/components/utils/formValidation';
-import { InputFieldType } from '@/components/utils/commonTypes';
+import { InputFieldType } from '@/components/utils/componentTypes';
 import Button from '@/components/atoms/Button';
 import FormInput from '@/components/molecules/formElements/FormInput';
 

@@ -1,14 +1,6 @@
 import React from 'react';
 import LinkElement from '@/components/atoms/LinkElement';
-
-interface PageProps {
-  href: string;
-  name: string;
-}
-
-interface NavbarLinksProps {
-  pages: PageProps[];
-}
+import { NavbarLinksProps } from '@/components/utils/componentTypes';
 
 const NavbarLinks = ({ pages }: NavbarLinksProps) => {
   return (

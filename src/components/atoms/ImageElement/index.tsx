@@ -1,21 +1,11 @@
 import React from 'react';
 import Image from 'next/image';
+import {
+  ImageElementOptionalProps,
+  ImageElementProps,
+} from '@/components/utils/componentTypes';
 
-interface ImageElementRequiredProps {
-  imgSrc: string;
-  imgAlt: string;
-}
-interface ImageElementOptionalProps {
-  width?: number;
-  height?: number;
-  avatar?: boolean;
-}
-
-interface ImageElementProps
-  extends ImageElementRequiredProps,
-    ImageElementOptionalProps {}
-
-const defaultProps = {
+const defaultProps: ImageElementOptionalProps = {
   width: 120,
   height: 120,
   avatar: false,

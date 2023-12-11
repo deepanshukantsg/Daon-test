@@ -1,10 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-
-interface LinkElementProps {
-  href: string;
-  children: React.ReactNode;
-}
+import { LinkElementProps } from '@/components/utils/componentTypes';
 
 const LinkElement = ({ href, children }: LinkElementProps) => {
   return (

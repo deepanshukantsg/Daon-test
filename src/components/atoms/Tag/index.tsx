@@ -1,9 +1,5 @@
 import React from 'react';
-
-interface TagProps {
-  tagText: string;
-  tagColor: string;
-}
+import { TagProps } from '@/components/utils/componentTypes';
 
 const Tag = ({ tagText, tagColor }: TagProps) => {
   return (

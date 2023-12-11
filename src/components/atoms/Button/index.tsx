@@ -1,19 +1,13 @@
 'use client';
 
 import React from 'react';
+import {
+  ButtonOptionalProps,
+  ButtonProps,
+} from '@/components/utils/componentTypes';
 
-interface ButtonRequiredProps {
-  text: string;
-}
-interface ButtonOptionalProps {
-  action?: () => void;
-  type?: 'button' | 'submit';
-}
-
-interface ButtonProps extends ButtonRequiredProps, ButtonOptionalProps {}
-
-const defaultProps = {
-  type: '',
+const defaultProps: ButtonOptionalProps = {
+  type: 'button',
   action: () => {},
 };
 

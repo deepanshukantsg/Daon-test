@@ -1,21 +1,10 @@
 import React from 'react';
 import ImageElement from '@/components/atoms/ImageElement';
 import Tag from '@/components/atoms/Tag';
-
-interface CardRequiredProps {
-  text: string;
-}
-
-interface CardOptionalProps {
-  imgSrc?: string;
-  imgAlt?: string;
-  status?: string;
-  tagText?: string;
-  tagColor?: string;
-  avatar?: boolean;
-}
-
-export interface CardProps extends CardRequiredProps, CardOptionalProps {}
+import {
+  CardOptionalProps,
+  CardProps,
+} from '@/components/utils/componentTypes';
 
 const defaultProps: CardOptionalProps = {
   imgSrc: '',

@@ -1,22 +1,13 @@
 import React from 'react';
 import ImageElement from '@/components/atoms/ImageElement';
+import Button from '@/components/atoms/Button/index';
 import icons from 'assets/icons';
-import Button from '../../atoms/Button/index';
+import {
+  UserNameButtonOptionalProps,
+  UserNameButtonProps,
+} from '@/components/utils/componentTypes';
 
-interface UserNameButtonRequiredProps {
-  action: () => void;
-  buttonText: string;
-}
-interface UserNameButtonOptionalProps {
-  userName?: string;
-  text?: string;
-}
-
-interface UserNameButtonProps
-  extends UserNameButtonRequiredProps,
-    UserNameButtonOptionalProps {}
-
-const defaultProps = {
+const defaultProps: UserNameButtonOptionalProps = {
   text: '',
   userName: '',
 };
