@@ -54,10 +54,9 @@ const FormInput = <TFormValues extends FieldValues>({
       {errors?.[name] && (
         <span className="text-red text-sm">{errors[name]?.message}</span>
       )}
-      {touchedFields?.[name] && (
-        <span className="text-red text-sm">touched</span>
+      {(dirtyFields?.[name] || touchedFields?.[name]) && (
+        <span className="text-red text-sm">* dirty or touched</span>
       )}
-      {dirtyFields?.[name] && <span className="text-red text-sm">dirty</span>}
     </div>
   );
 };
