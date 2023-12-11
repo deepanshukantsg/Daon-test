@@ -17,8 +17,6 @@ type FormInputOptionalProps<TFormValues extends FieldValues> = {
   label?: string;
   register?: UseFormRegister<TFormValues>;
   errors?: Partial<DeepMap<TFormValues, FieldErrors>>;
-  touchedFields?: Partial<DeepMap<TFormValues, boolean>>;
-  dirtyFields?: Partial<DeepMap<TFormValues, boolean>>;
 };
 interface FormInputProps<TFormValues extends FieldValues>
   extends FormInputRequiredProps<TFormValues>,
@@ -28,8 +26,6 @@ const defaultProps = {
   label: '',
   register: () => {},
   errors: {},
-  touchedFields: {},
-  dirtyFields: {},
 };
 
 const FormInput = <TFormValues extends FieldValues>({
@@ -39,8 +35,6 @@ const FormInput = <TFormValues extends FieldValues>({
   type,
   label,
   errors,
-  touchedFields,
-  dirtyFields,
 }: FormInputProps<TFormValues>) => {
   return (
     <div className="flex flex-col">
@@ -53,9 +47,6 @@ const FormInput = <TFormValues extends FieldValues>({
       />
       {errors?.[name] && (
         <span className="text-red text-sm">{errors[name]?.message}</span>
-      )}
-      {(dirtyFields?.[name] || touchedFields?.[name]) && (
-        <span className="text-red text-sm">* dirty or touched</span>
       )}
     </div>
   );

@@ -32,7 +32,7 @@ const FormMaker = <TFormValues extends FieldValues>({
     register,
     control,
     handleSubmit,
-    formState: { errors, touchedFields, dirtyFields },
+    formState: { errors },
   } = useForm<TFormValues>({
     mode: 'onSubmit',
     reValidateMode: 'onSubmit',
@@ -59,12 +59,6 @@ const FormMaker = <TFormValues extends FieldValues>({
               label={field.label}
               type={field.type}
               errors={errors as Partial<DeepMap<TFormValues, FieldErrors>>}
-              touchedFields={
-                touchedFields as Partial<DeepMap<TFormValues, boolean>>
-              }
-              dirtyFields={
-                dirtyFields as Partial<DeepMap<TFormValues, boolean>>
-              }
             />
           );
         })}
