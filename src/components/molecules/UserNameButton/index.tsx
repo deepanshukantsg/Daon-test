@@ -1,21 +1,35 @@
 import React from 'react';
-import Paragraph from '@/components/atoms/texts/Paragraph';
 import ImageElement from '@/components/atoms/ImageElement';
+import Button from '@/components/atoms/Button/index';
 import icons from 'assets/icons';
-import Button from '../../atoms/Button/index';
+import {
+  UserNameButtonOptionalProps,
+  UserNameButtonProps,
+} from '@/components/utils/componentTypes';
+
+const defaultProps: UserNameButtonOptionalProps = {
+  text: '',
+  userName: '',
+};
 
 const UserNameButton = ({
-  action, text, userName, textColor,
-}) => {
+  action,
+  text,
+  buttonText,
+  userName,
+}: UserNameButtonProps) => {
   return (
     <div
       className={`flex items-center gap-1 pl-2 pr-2 ${
         userName && 'border-s-2 border-gray'
       }`}
     >
-      {userName && (
+      {userName ? (
         <>
-          <Paragraph text={userName || 'Not signed in'} textColor={textColor} />
+          <div>
+            <p>You are logged as</p>
+            <p>{userName}</p>
+          </div>
           <ImageElement
             imgSrc={icons.password.path}
             width={16}
@@ -23,10 +37,14 @@ const UserNameButton = ({
             imgAlt="icon"
           />
         </>
+      ) : (
+        <p>{text && text}</p>
       )}
-      <Button action={action} text={text} />
+      <Button action={action} text={buttonText} />
     </div>
   );
 };
+
+UserNameButton.defaultProps = defaultProps;
 
 export default UserNameButton;

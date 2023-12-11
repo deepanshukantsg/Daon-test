@@ -104,6 +104,7 @@ This project has the following implemented:
 
 - Tailwind CSS
 - ESlint
+- React-hook-form
 
 ### Atomic Design Structure
 

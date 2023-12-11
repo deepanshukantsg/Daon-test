@@ -1,6 +1,6 @@
 import React from 'react';
 import NavbarLinks from '@/components/molecules/NavbarLinks';
-import AuthButton from '../AuthButton';
+import LinkElement from '@/components/atoms/LinkElement';
 
 const Navbar = () => {
   const pages = [
@@ -30,9 +30,9 @@ const Navbar = () => {
     },
   ];
   return (
-    <div className="flex justify-between items-center p-1 bg-black">
+    <div className="flex justify-between items-center bg-black p-1 px-6">
       <NavbarLinks pages={pages} />
-      <AuthButton />
+      <LinkElement href="/RegisterForm">SignIn</LinkElement>
     </div>
   );
 };

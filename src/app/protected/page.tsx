@@ -1,5 +1,5 @@
 import React from 'react';
-import PageHeader from '@/components/organisms/PageHeader';
+import Template from '@/components/templates/layouts/Template';
 
 const Protected = async () => {
   /* We will not use this approach, we are protecting this route using middleware.
@@ -9,10 +9,12 @@ const Protected = async () => {
   } */
 
   return (
-    <PageHeader
+    <Template
       pageName="Protected page"
       pageDescription="You will only see it if you are authenticated"
-    />
+    >
+      <p>* protected content *</p>
+    </Template>
   );
 };
 

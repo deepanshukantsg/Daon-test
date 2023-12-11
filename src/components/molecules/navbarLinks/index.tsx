@@ -1,12 +1,13 @@
 import React from 'react';
 import LinkElement from '@/components/atoms/LinkElement';
+import { NavbarLinksProps } from '@/components/utils/componentTypes';
 
-const NavbarLinks = ({ pages }) => {
+const NavbarLinks = ({ pages }: NavbarLinksProps) => {
   return (
-    <ul className="flex justify-between items-center p-4 gap-4 text-white">
+    <ul className="flex justify-between items-center p-4 gap-4">
       {pages.map((pageLink) => {
         return (
-          <li key={pages.href}>
+          <li key={pageLink.href}>
             <LinkElement href={pageLink.href}>{pageLink.name}</LinkElement>
           </li>
         );

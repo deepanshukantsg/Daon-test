@@ -1,10 +1,9 @@
 import React from 'react';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { getServerSession } from 'next-auth';
 // eslint-disable-next-line camelcase
 import { Work_Sans } from 'next/font/google';
 import Navbar from '../components/organisms/Navbar';
-import SessionProvider from '../components/SessionProvider';
+import SessionProvider from '../components/utils/SessionProvider';
 import './globals.scss';
 
 const worksans = Work_Sans({ subsets: ['latin'] });

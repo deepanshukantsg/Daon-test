@@ -1,6 +1,6 @@
 import { getServerSession } from 'next-auth';
 import ServerActionCard from '@/components/organisms/serverActionCard';
-import PageHeader from '@/components/organisms/PageHeader';
+import Template from '@/components/templates/layouts/Template';
 
 // this is an example of a page using server action:
 const ServerActionPage = async () => {
@@ -12,13 +12,12 @@ const ServerActionPage = async () => {
   };
 
   return (
-    <>
-      <PageHeader
-        pageName="Server Action Page"
-        pageDescription="This is an example of a page using server action"
-      />
+    <Template
+      pageName="Server Action Page"
+      pageDescription="This is an example of a page using server action"
+    >
       <ServerActionCard getUserAction={getUser} />
-    </>
+    </Template>
   );
 };
 

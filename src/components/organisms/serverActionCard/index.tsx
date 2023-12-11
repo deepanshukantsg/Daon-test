@@ -15,8 +15,7 @@ const UserButton = ({
       action={async () => {
         setName(await getUserAction());
       }}
-      text="Get user name"
-      textColor="black"
+      buttonText="Get user name"
       userName={name}
     />
   );
