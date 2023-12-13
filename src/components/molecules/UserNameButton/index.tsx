@@ -19,11 +19,8 @@ const UserNameButton = ({
   userName,
 }: UserNameButtonProps) => {
   return (
-    <div
-      className={`flex items-center gap-1 pl-2 pr-2 ${
-        userName && 'border-s-2 border-gray'
-      }`}
-    >
+    <div className="flex items-center justify-center gap-1 pl-2 pr-2">
+      <Button action={action} text={buttonText} />
       {userName ? (
         <>
           <div>
@@ -40,7 +37,6 @@ const UserNameButton = ({
       ) : (
         <p>{text && text}</p>
       )}
-      <Button action={action} text={buttonText} />
     </div>
   );
 };

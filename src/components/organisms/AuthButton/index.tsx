@@ -19,7 +19,7 @@ const AuthButton = () => {
     <UserNameButton
       action={signIn}
       buttonText="Sign in"
-      text="Login with your github account:"
+      text="Login with your github account"
     />
   );
 };
