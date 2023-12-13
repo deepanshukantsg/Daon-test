@@ -8,13 +8,14 @@ const ServerActionPage = async () => {
     'use server';
 
     const session = await getServerSession();
+
     return session?.user?.name || 'Not logged in';
   };
 
   return (
     <Template
-      pageName="Server Action Page"
-      pageDescription="This is an example of a page using server action"
+      pageName='Server Action Page'
+      pageDescription='This is an example of a page using server action'
     >
       <ServerActionCard getUserAction={getUser} />
     </Template>

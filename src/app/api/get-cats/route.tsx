@@ -4,9 +4,11 @@ import { NextResponse } from 'next/server';
 // this route is an example but its not used in the app.
 
 export async function GET() {
-  const res = await fetch('/api/getCats', {
-    headers: { 'x-api-key': process.env.CAT_API_KEY },
-  });
+  const headers = new Headers();
+  headers.append('x-api-key', process.env.CAT_API_KEY || '');
+
+  const res = await fetch('/api/getCats', { headers });
   const data = await res.json();
+
   return NextResponse.json({ data });
 }

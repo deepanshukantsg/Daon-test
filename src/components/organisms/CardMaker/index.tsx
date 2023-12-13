@@ -1,17 +1,14 @@
 import React from 'react';
 import Card from '@/components/molecules/Card';
-import {
-  CardMakerProps,
-  CardProps,
-  CatProps,
-} from '@/components/utils/componentTypes';
+import { CardMakerProps, CardProps, CatProps } from '@/components/utils/componentTypes';
 
 const CardMaker = ({ cardsList }: CardMakerProps) => {
   if (cardsList.length === 0) {
-    return <Card text="No user logged in" status="inactive" />;
+    return <Card text='No user logged in' status='inactive' />;
   }
   if (cardsList.length === 1) {
     const card = cardsList[0] as CardProps;
+
     return (
       <Card
         imgSrc={card.imgSrc}
@@ -25,10 +22,8 @@ const CardMaker = ({ cardsList }: CardMakerProps) => {
     );
   }
 
-  return (cardsList as CatProps[]).map((card) => {
-    return (
-      <Card key={card.id} imgSrc={card.url} imgAlt={card.id} text={card.id} />
-    );
+  return (cardsList as CatProps[]).map(card => {
+    return <Card key={card.id} imgSrc={card.url} imgAlt={card.id} text={card.id} />;
   });
 };
 export default CardMaker;

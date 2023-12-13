@@ -13,7 +13,7 @@ const Template: React.FC<TemplateProps> = ({
   children,
 }: TemplateProps) => {
   return (
-    <div className="flex flex-col gap-8">
+    <div className='flex flex-col gap-8'>
       <PageInfo pageName={pageName} pageDescription={pageDescription} />
       {children}
     </div>

@@ -42,14 +42,7 @@
       "error",
       {
         "newlines-between": "never",
-        "groups": [
-          "builtin",
-          "external",
-          "internal",
-          "parent",
-          "sibling",
-          "index"
-        ],
+        "groups": ["builtin", "external", "internal", "parent", "sibling", "index"],
         "pathGroups": [
           {
             "pattern": "react",
@@ -78,7 +71,12 @@
           }
         ]
       }
-    ]
+    ],
+    "object-curly-newline": "off",
+    "indent": "off",
+    "jsx-quotes": ["error", "prefer-single"],
+    "newline-before-return": "error",
+    "arrow-parens": ["error", "as-needed"]
   },
   "settings": {
     "import/parsers": {

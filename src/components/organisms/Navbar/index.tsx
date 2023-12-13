@@ -29,10 +29,11 @@ const Navbar = () => {
       name: 'Cats',
     },
   ];
+
   return (
-    <div className="flex justify-between items-center bg-black p-1 px-6 fixed w-full">
+    <div className='flex justify-between items-center bg-black p-1 px-6 fixed w-full'>
       <NavbarLinks pages={pages} />
-      <LinkElement href="/RegisterForm">SignIn</LinkElement>
+      <LinkElement href='/RegisterForm'>SignIn</LinkElement>
     </div>
   );
 };

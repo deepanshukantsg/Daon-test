@@ -10,33 +10,33 @@ const ApiFromClient = () => {
 
   useEffect(() => {
     fetch('/api/get-user')
-      .then((res) => {
+      .then(res => {
         return res.json();
       })
-      .then((data) => {
+      .then(data => {
         return setName(data.name);
       });
     fetch('/api/get-avatar')
-      .then((res) => {
+      .then(res => {
         return res.json();
       })
-      .then((data) => {
+      .then(data => {
         return setAvatar(data.avatar);
       });
   }, []);
 
   return (
     <Template
-      pageName="API from Client"
-      pageDescription="This is an example for calling the api/get-user on a client component"
+      pageName='API from Client'
+      pageDescription='This is an example for calling the api/get-user on a client component'
     >
       <Card
         text={name}
         imgSrc={avatar}
         imgAlt={name}
-        status="inactive"
-        tagColor="blue"
-        tagText="new"
+        status='inactive'
+        tagColor='blue'
+        tagText='new'
         avatar
       />
     </Template>

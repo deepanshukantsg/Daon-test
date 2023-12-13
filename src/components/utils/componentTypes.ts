@@ -26,9 +26,7 @@ export interface ImageElementOptionalProps {
   avatar?: boolean;
 }
 
-export interface ImageElementProps
-  extends ImageElementRequiredProps,
-    ImageElementOptionalProps {}
+export interface ImageElementProps extends ImageElementRequiredProps, ImageElementOptionalProps {}
 
 export interface LinkElementProps {
   href: string;
@@ -73,9 +71,7 @@ export interface PageInfoOptionalProps {
   extraText?: string;
 }
 
-export interface PageInfoProps
-  extends PageInfoRequiredProps,
-    PageInfoOptionalProps {}
+export interface PageInfoProps extends PageInfoRequiredProps, PageInfoOptionalProps {}
 
 interface UserNameButtonRequiredProps {
   action: () => void;

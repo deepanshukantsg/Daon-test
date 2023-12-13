@@ -4,8 +4,8 @@ import { NavbarLinksProps } from '@/components/utils/componentTypes';
 
 const NavbarLinks = ({ pages }: NavbarLinksProps) => {
   return (
-    <ul className="flex justify-between items-center p-4 gap-4">
-      {pages.map((pageLink) => {
+    <ul className='flex justify-between items-center p-4 gap-4'>
+      {pages.map(pageLink => {
         return (
           <li key={pageLink.href}>
             <LinkElement href={pageLink.href}>{pageLink.name}</LinkElement>
