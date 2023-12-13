@@ -1,6 +1,8 @@
+import password from './icons8-password.svg';
+
 const icons = {
   password: {
-    path: '/_next/static/media/icons8-password.d509d550.svg',
+    path: password,
     alt: 'password locker',
   },
 };
