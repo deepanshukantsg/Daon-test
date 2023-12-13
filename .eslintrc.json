@@ -22,7 +22,6 @@
     }
   ],
   "plugins": ["@typescript-eslint", "import"],
-  // rules were copied from fuze, reorganize folders and components:
   "rules": {
     "react/jsx-one-expression-per-line": [0], // TODO: review jsx rules.
     "import/prefer-default-export": "off",
@@ -67,31 +66,11 @@
             "group": "builtin",
             "position": "before"
           },
-          /*           {
-            "pattern": "react-redux",
-            "group": "builtin",
-            "position": "before"
-          },
           {
             "pattern": "@/components/**",
             "group": "internal",
             "position": "before"
           },
-          {
-            "pattern": "@/flow/**",
-            "group": "internal",
-            "position": "before"
-          },
-          {
-            "pattern": "@/helpers/**",
-            "group": "internal",
-            "position": "before"
-          },
-          {
-            "pattern": "@/hooks/**",
-            "group": "internal",
-            "position": "before"
-          }, */
           {
             "pattern": "./*.scss",
             "group": "index",
