@@ -23,6 +23,6 @@
       "@/components/*": ["components/*"]
     }
   },
-  "include": ["src/**/*", ".next/types/**/*.ts", "middleware.ts"],
+  "include": ["src/**/*", ".next/types/**/*.ts", "middleware.ts", "src/assets"],
   "exclude": ["node_modules"]
 }

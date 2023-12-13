@@ -1,11 +1,11 @@
 import React from 'react';
 import ImageElement from '@/components/atoms/ImageElement';
 import Button from '@/components/atoms/Button/index';
-import icons from 'assets/icons';
 import {
   UserNameButtonOptionalProps,
   UserNameButtonProps,
 } from '@/components/utils/componentTypes';
+import icons from '../../../assets/icons/index';
 
 const defaultProps: UserNameButtonOptionalProps = {
   text: '',
