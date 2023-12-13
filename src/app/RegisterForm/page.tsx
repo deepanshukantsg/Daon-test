@@ -28,17 +28,15 @@ const fieldsList: Field<UserFormProps>[] = [
   },
 ];
 
-const RegisterForm = () => {
-  return (
-    <Template pageName='Sign Up' pageDescription='using react-hook-form'>
-      <p>
-        This example only handles UI. For proper API integration, please apply needed changes for
-        API integration
-      </p>
-      <FormMaker fieldsList={fieldsList} />
-      <AuthButton />
-    </Template>
-  );
-};
+const RegisterForm = () => (
+  <Template pageName='Sign Up' pageDescription='using react-hook-form'>
+    <p>
+      This example only handles UI. For proper API integration, please apply needed changes for API
+      integration
+    </p>
+    <FormMaker fieldsList={fieldsList} />
+    <AuthButton />
+  </Template>
+);
 
 export default RegisterForm;
