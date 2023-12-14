@@ -4,7 +4,7 @@ import { LinkElementProps } from '@/components/utils/componentTypes';
 
 const LinkElement = ({ href, children }: LinkElementProps) => {
   return (
-    <div className="hover:font-semibold text-white">
+    <div className='hover:font-semibold text-white'>
       <Link href={href}>{children}</Link>
     </div>
   );

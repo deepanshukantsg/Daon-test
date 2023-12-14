@@ -10,8 +10,8 @@ const Protected = async () => {
 
   return (
     <Template
-      pageName="Protected page"
-      pageDescription="You will only see it if you are authenticated"
+      pageName='Protected page'
+      pageDescription='You will only see it if you are authenticated'
     >
       <p>* protected content *</p>
     </Template>

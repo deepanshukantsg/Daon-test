@@ -2,14 +2,7 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import {
-  useForm,
-  SubmitHandler,
-  FieldValues,
-  Path,
-  DeepMap,
-  FieldErrors,
-} from 'react-hook-form';
+import { useForm, SubmitHandler, FieldValues, Path, DeepMap, FieldErrors } from 'react-hook-form';
 import { DevTool } from '@hookform/devtools';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { userFormValidation } from '@/components/utils/formValidation';
@@ -39,18 +32,16 @@ const FormMaker = <TFormValues extends FieldValues>({
     resolver: zodResolver(userFormValidation),
   });
 
-  const onSubmit: SubmitHandler<TFormValues> = (data) => {
+  const onSubmit: SubmitHandler<TFormValues> = data => {
     console.log(data);
+
     return data;
   };
 
   return (
     <>
-      <form
-        className="flex flex-col gap-4 bg-gray p-8"
-        onSubmit={handleSubmit(onSubmit)}
-      >
-        {fieldsList.map((field) => {
+      <form className='flex flex-col gap-4 bg-gray p-8' onSubmit={handleSubmit(onSubmit)}>
+        {fieldsList.map(field => {
           return (
             <FormInput<TFormValues>
               key={field.name}
@@ -62,7 +53,7 @@ const FormMaker = <TFormValues extends FieldValues>({
             />
           );
         })}
-        <Button type="submit" text="Submit" action={() => {}} />
+        <Button type='submit' text='Submit' action={() => {}} />
       </form>
       <DevTool control={control} />
     </>

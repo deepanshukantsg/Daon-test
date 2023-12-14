@@ -1,8 +1,13 @@
-import React from 'react';
+'use client';
+
+import { signOut, useSession } from 'next-auth/react';
 import NavbarLinks from '@/components/molecules/NavbarLinks';
 import LinkElement from '@/components/atoms/LinkElement';
+import Button from '@/components/atoms/Button';
 
 const Navbar = () => {
+  const session = useSession();
+
   const pages = [
     {
       href: '/',
@@ -29,10 +34,15 @@ const Navbar = () => {
       name: 'Cats',
     },
   ];
+
   return (
-    <div className="flex justify-between items-center bg-black p-1 px-6">
+    <div className='flex justify-between items-center bg-black p-1 px-6 fixed w-full'>
       <NavbarLinks pages={pages} />
-      <LinkElement href="/RegisterForm">SignIn</LinkElement>
+      {session?.data?.user?.name ? (
+        <Button action={signOut} text='SignOut' />
+      ) : (
+        <LinkElement href='/RegisterForm'>SignIn</LinkElement>
+      )}
     </div>
   );
 };

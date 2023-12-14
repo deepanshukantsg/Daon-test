@@ -2,16 +2,16 @@
 
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '../auth/[...nextauth]/route';
+import { authOptions } from '@/components/utils/authOptions';
 
-export const config = {
-  runtime: 'edge',
-};
+// TODO build is throwing error with crypto on nextAuth when using edge runtime
+// export const runtime = 'edge';
 
-export async function GET(request) {
+export async function GET() {
   const session = await getServerSession(authOptions);
+
   return NextResponse.json({
     avatar: session?.user?.image,
-    name: `Hello, from ${request.url} I'm now an Edge Function!`,
+    name: 'Hello!',
   });
 }

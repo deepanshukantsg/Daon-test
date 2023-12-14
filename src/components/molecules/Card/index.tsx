@@ -1,28 +1,16 @@
 import React from 'react';
 import ImageElement from '@/components/atoms/ImageElement';
 import Tag from '@/components/atoms/Tag';
-import {
-  CardOptionalProps,
-  CardProps,
-} from '@/components/utils/componentTypes';
-
-const defaultProps: CardOptionalProps = {
-  imgSrc: '',
-  imgAlt: '',
-  status: '',
-  tagColor: '',
-  tagText: '',
-  avatar: false,
-};
+import { CardProps } from '@/components/utils/componentTypes';
 
 const Card = ({
-  imgSrc,
-  imgAlt,
+  imgSrc = '',
+  imgAlt = '',
   text,
-  status,
-  tagText,
-  tagColor,
-  avatar,
+  status = '',
+  tagText = '',
+  tagColor = '',
+  avatar = false,
 }: CardProps) => {
   return (
     <div
@@ -30,17 +18,13 @@ const Card = ({
         status === 'active' ? 'bg-mustard' : 'bg-orange'
       }`}
     >
-      <div className="absolute -top-4 -right-4">
+      <div className='absolute -top-4 -right-4'>
         {tagText && <Tag {...{ tagText, tagColor }} />}
       </div>
-      {!!imgSrc && (
-        <ImageElement imgSrc={imgSrc} imgAlt={imgAlt} avatar={avatar} />
-      )}
+      {!!imgSrc && <ImageElement imgSrc={imgSrc} imgAlt={imgAlt} avatar={avatar} />}
       <p>{text}</p>
     </div>
   );
 };
-
-Card.defaultProps = defaultProps;
 
 export default Card;

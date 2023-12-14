@@ -1,22 +1,13 @@
 import React from 'react';
 import Image from 'next/image';
-import {
-  ImageElementOptionalProps,
-  ImageElementProps,
-} from '@/components/utils/componentTypes';
-
-const defaultProps: ImageElementOptionalProps = {
-  width: 120,
-  height: 120,
-  avatar: false,
-};
+import { ImageElementProps } from '@/components/utils/componentTypes';
 
 const ImageElement = ({
   imgSrc,
   imgAlt,
-  width,
-  height,
-  avatar,
+  width = 120,
+  height = 120,
+  avatar = false,
 }: ImageElementProps) => {
   return (
     <Image
@@ -27,16 +18,14 @@ const ImageElement = ({
       style={
         avatar
           ? {
-            objectFit: 'cover',
-            objectPosition: 'center',
-            borderRadius: '100px',
-          }
+              objectFit: 'cover',
+              objectPosition: 'center',
+              borderRadius: '100px',
+            }
           : {}
       }
     />
   );
 };
-
-ImageElement.defaultProps = defaultProps;
 
 export default ImageElement;
