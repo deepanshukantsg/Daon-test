@@ -19,6 +19,7 @@
 .DS_Store
 *.pem
 README.md
+pull_request_template.md
 
 # debug
 npm-debug.log*

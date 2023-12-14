@@ -35,8 +35,8 @@ List related PRs against other branches:
 
 ## Deployment Notes
 
-Notes regarding deployment of the contained body of work. Are there environment variables to be
-added or changed, migrations to run?
+Notes regarding deployment of the contained body of work.
+Are there environment variables to be added or changed, migrations to run?
 
 ## Impacted Areas in Application
 
