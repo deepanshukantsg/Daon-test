@@ -3,7 +3,8 @@
 import { signOut, useSession } from 'next-auth/react';
 import NavbarLinks from '@/components/molecules/NavbarLinks';
 import LinkElement from '@/components/atoms/LinkElement';
-import Button from '@/components/atoms/Button'; // Add missing import
+import Button from '@/components/atoms/Button';
+import ImageElement from '@/components/atoms/ImageElement';
 
 const Navbar = () => {
   const session = useSession();
@@ -12,10 +13,6 @@ const Navbar = () => {
     {
       href: '/',
       name: 'Home',
-    },
-    {
-      href: '/protected',
-      name: 'Protected',
     },
     {
       href: '/serverAction',
@@ -35,8 +32,21 @@ const Navbar = () => {
     },
   ];
 
+  if (session?.data) {
+    pages.push({
+      href: '/protected',
+      name: 'Protected',
+    });
+  }
+
   return (
     <div className='flex justify-between items-center bg-black p-1 px-6 fixed w-full'>
+      <ImageElement
+        imgSrc='/logo-black.jpeg'
+        imgAlt='Studio Graphene Logo'
+        width={64}
+        height={64}
+      />
       <NavbarLinks pages={pages} />
       {session?.data?.user?.name ? (
         <Button action={signOut} text='Logout' />

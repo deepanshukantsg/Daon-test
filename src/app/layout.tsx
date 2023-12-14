@@ -9,7 +9,7 @@ import './globals.scss';
 const worksans = Work_Sans({ subsets: ['latin'] });
 
 export const metadata = {
-  title: 'SG-Next Boilerplate',
+  title: 'Next Boilerplate',
   description: 'NextJS13 and Typescript',
 };
 
