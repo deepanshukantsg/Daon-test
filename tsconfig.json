@@ -20,7 +20,8 @@
       }
     ],
     "paths": {
-      "@/components/*": ["components/*"]
+      "@/components/*": ["components/*"],
+      "@/assets/*": ["assets/*"]
     }
   },
   "include": ["src/**/*", ".next/types/**/*.ts", "middleware.ts", "src/assets"],

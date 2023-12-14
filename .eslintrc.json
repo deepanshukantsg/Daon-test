@@ -72,11 +72,13 @@
         ]
       }
     ],
+    "default-param-last": ["error"],
     "object-curly-newline": "off",
     "indent": "off",
     "jsx-quotes": ["error", "prefer-single"],
     "newline-before-return": "error",
-    "arrow-parens": ["error", "as-needed"]
+    "arrow-parens": ["error", "as-needed"],
+    "react/require-default-props": "off"
   },
   "settings": {
     "import/parsers": {

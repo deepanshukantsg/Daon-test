@@ -1,14 +1,14 @@
 import React from 'react';
 import Image from 'next/image';
-import { ImageElementOptionalProps, ImageElementProps } from '@/components/utils/componentTypes';
+import { ImageElementProps } from '@/components/utils/componentTypes';
 
-const defaultProps: ImageElementOptionalProps = {
-  width: 120,
-  height: 120,
-  avatar: false,
-};
-
-const ImageElement = ({ imgSrc, imgAlt, width, height, avatar }: ImageElementProps) => {
+const ImageElement = ({
+  imgSrc,
+  imgAlt,
+  width = 120,
+  height = 120,
+  avatar = false,
+}: ImageElementProps) => {
   return (
     <Image
       src={imgSrc}
@@ -27,7 +27,5 @@ const ImageElement = ({ imgSrc, imgAlt, width, height, avatar }: ImageElementPro
     />
   );
 };
-
-ImageElement.defaultProps = defaultProps;
 
 export default ImageElement;

@@ -9,26 +9,20 @@ type FormInputRequiredProps<TFormValues> = {
 
 type FormInputOptionalProps<TFormValues extends FieldValues> = {
   label?: string;
-  register?: UseFormRegister<TFormValues>;
+  register?: UseFormRegister<TFormValues> | ((any: unknown) => void);
   errors?: Partial<DeepMap<TFormValues, FieldErrors>>;
 };
 interface FormInputProps<TFormValues extends FieldValues>
   extends FormInputRequiredProps<TFormValues>,
     FormInputOptionalProps<TFormValues> {}
 
-const defaultProps = {
-  label: '',
-  register: () => {},
-  errors: {},
-};
-
 const FormInput = <TFormValues extends FieldValues>({
   name,
-  register,
   placeholder,
   type,
-  label,
-  errors,
+  register = () => {},
+  label = '',
+  errors = {},
 }: FormInputProps<TFormValues>) => {
   return (
     <div className='flex flex-col'>
@@ -43,7 +37,5 @@ const FormInput = <TFormValues extends FieldValues>({
     </div>
   );
 };
-
-FormInput.defaultProps = defaultProps;
 
 export default FormInput;
