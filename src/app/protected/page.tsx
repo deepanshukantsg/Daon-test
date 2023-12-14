@@ -1,9 +1,11 @@
 import React from 'react';
+import { getServerSession } from 'next-auth';
 import Template from '@/components/templates/layouts/Template';
+import Card from '@/components/molecules/Card';
 
 const Protected = async () => {
-  /* We will not use this approach, we are protecting this route using middleware.
   const session = await getServerSession();
+  /* We will not use this approach, we are protecting this route using middleware.
   if (!session || !session.user) {
     redirect('/api/auth/signin');
   } */
@@ -13,7 +15,17 @@ const Protected = async () => {
       pageName='Protected page'
       pageDescription='You will only see it if you are authenticated'
     >
-      <p>* protected content *</p>
+      {session?.user?.name && session?.user?.image && (
+        <Card
+          text={session?.user?.name}
+          imgSrc={session?.user?.image}
+          imgAlt={session?.user?.name}
+          status='active'
+          tagColor='orange'
+          tagText='active'
+          avatar
+        />
+      )}
     </Template>
   );
 };
