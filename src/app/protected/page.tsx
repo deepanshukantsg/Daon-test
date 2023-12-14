@@ -26,6 +26,7 @@ const Protected = async () => {
           avatar
         />
       )}
+      <p>* This is one example of using session on a React Server Component</p>
     </Template>
   );
 };
