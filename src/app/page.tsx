@@ -1,30 +1,36 @@
 import React from 'react';
 import { getServerSession } from 'next-auth';
-import Card from '@/components/molecules/Card';
 import Template from '@/components/templates/layouts/Template';
+import LinkElement from '@/components/atoms/LinkElement';
+import ImageElement from '@/components/atoms/ImageElement';
 
 // This is an example of using session on a React Server Component
 
 const Home = async () => {
   const session = await getServerSession();
 
-  return (
+  return session ? (
     <Template
-      pageName='Home'
-      pageDescription='This is an example of using session on a React Server Component'
+      pageName={`Hello, ${session?.user?.name}`}
+      pageDescription='Welcome to SG NextJs boilerplate'
     >
-      {session?.user?.name && session?.user?.image && (
-        <Card
-          text={session?.user?.name}
-          imgSrc={session?.user?.image}
-          imgAlt={session?.user?.name}
-          status='active'
-          tagColor='orange'
-          tagText='active'
-          avatar
-        />
-      )}
+      <ImageElement
+        imgSrc='/logo-studio-graphene-horizontal.png'
+        imgAlt='Studio Graphene Logo'
+        width={180}
+        height={180}
+      />
+    </Template>
+  ) : (
+    <Template
+      pageName='Welcome!'
+      pageDescription='Please login with your Github account to see more details'
+    >
+      <LinkElement textColor='black' href='/RegisterForm'>
+        Login
+      </LinkElement>
     </Template>
   );
 };
+
 export default Home;

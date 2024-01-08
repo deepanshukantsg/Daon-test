@@ -10,9 +10,9 @@ const AuthButton = () => {
   const { data: session } = useSession();
 
   return session ? (
-    <UserNameButton action={signOut} buttonText='Sign out' userName={session?.user?.name ?? ''} />
+    <UserNameButton action={signOut} buttonText='Logout' userName={session?.user?.name ?? ''} />
   ) : (
-    <UserNameButton action={signIn} buttonText='Sign in' text='Login with your github account' />
+    <UserNameButton action={signIn} buttonText='Login with Github' />
   );
 };
 

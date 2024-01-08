@@ -31,6 +31,7 @@ export interface ImageElementProps extends ImageElementRequiredProps, ImageEleme
 export interface LinkElementProps {
   href: string;
   children: React.ReactNode;
+  textColor?: string;
 }
 
 export interface TagProps {

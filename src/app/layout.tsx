@@ -9,7 +9,7 @@ import './globals.scss';
 const worksans = Work_Sans({ subsets: ['latin'] });
 
 export const metadata = {
-  title: 'SG-Next Boilerplate',
+  title: 'Next Boilerplate',
   description: 'NextJS13 and Typescript',
 };
 
@@ -22,7 +22,9 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
         <SessionProvider session={session}>
           <main>
             <Navbar />
-            <div className='flex flex-col items-center gap-8 min-h-screen p-24'>{children}</div>
+            <div className='flex flex-col items-center justify-center gap-8 min-h-screen p-24'>
+              {children}
+            </div>
           </main>
         </SessionProvider>
       </body>

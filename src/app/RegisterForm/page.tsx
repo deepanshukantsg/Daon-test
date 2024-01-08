@@ -6,14 +6,6 @@ import { UserFormProps } from '@/components/utils/formValidation';
 
 const fieldsList: Field<UserFormProps>[] = [
   {
-    name: 'firstName',
-    label: 'First Name',
-  },
-  {
-    name: 'lastName',
-    label: 'Last Name',
-  },
-  {
     name: 'email',
     label: 'Email',
     type: 'email',
@@ -31,11 +23,11 @@ const fieldsList: Field<UserFormProps>[] = [
 const RegisterForm = () => (
   <Template pageName='Sign Up' pageDescription='using react-hook-form'>
     <p>
-      This example only handles UI. For proper API integration, please apply needed changes for API
-      integration
+      This form is an example of form validation and it only handles UI. <br />
+      For proper API integration, please apply needed changes for API integration
     </p>
-    <FormMaker fieldsList={fieldsList} />
     <AuthButton />
+    <FormMaker fieldsList={fieldsList} />
   </Template>
 );
 
