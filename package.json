@@ -12,6 +12,7 @@
     "format": "prettier . --ignore-path .gitignore \"**/*.+(js|json|css|html|md)\"  --write"
   },
   "dependencies": {
+    "@commitlint/cli": "^18.4.4",
     "@hookform/devtools": "^4.3.1",
     "@hookform/resolvers": "^3.3.2",
     "next": "^14.0.4",
