@@ -12,7 +12,6 @@
     "format": "prettier . --ignore-path .gitignore \"**/*.+(js|json|css|html|md)\"  --write"
   },
   "dependencies": {
-    "@commitlint/cli": "^18.4.4",
     "@hookform/devtools": "^4.3.1",
     "@hookform/resolvers": "^3.3.2",
     "next": "^14.0.4",
@@ -37,6 +36,8 @@
     "errorMsg": "Please follow the branch naming convention, eg: feature/SG-1 or bugfix/SG-1-description. Check READ.ME file for more details"
   },
   "devDependencies": {
+    "@commitlint/cli": "^18.4.4",
+    "@commitlint/config-conventional": "^18.4.4",
     "@types/node": "20.8.7",
     "@types/react": "18.2.29",
     "@typescript-eslint/eslint-plugin": "^6.9.0",
