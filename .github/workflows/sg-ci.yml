@@ -13,3 +13,4 @@ jobs:
       excluded_jobs: docker
     secrets: inherit
     permissions: write-all
+    
