@@ -9,7 +9,6 @@ jobs:
     uses: studiographene/nodejs-ci/.github/workflows/ci.yml@master
     with:
       project_name: nextjs-boilerplate
-      build_command: MODE=local npm run build
       excluded_jobs: docker
     secrets: inherit
     permissions: write-all
