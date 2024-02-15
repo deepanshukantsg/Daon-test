@@ -1,6 +1,6 @@
 #intrim build image
-#FROM node:12.13-slim
-FROM node:18.19-slim
+# FROM node:18.19-slim
+FROM node:20-slim
 ENV PORT 80
 
 # Create app directory
