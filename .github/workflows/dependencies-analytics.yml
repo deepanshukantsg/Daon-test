@@ -1,4 +1,4 @@
-name: sg-dependacies-analytics
+name: sg-dependencies-analytics
 
 on:
   push:
