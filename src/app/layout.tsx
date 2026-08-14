@@ -17,9 +17,7 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
       <body className={`bg-white text-black ${worksans.className}`}>
         <main>
           <Navbar />
-          <div className='flex flex-col items-center justify-center gap-8 min-h-screen p-24'>
-            {children}
-          </div>
+          {children}
         </main>
       </body>
     </html>
